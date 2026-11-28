@@ -1,0 +1,12 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Figma: Map Pins / AI Builds (421:562976) -->
+<use xlink:href="#s0" fill="#4990AE"/>
+<mask id="m" maskUnits="userSpaceOnUse" x="6" y="6" width="28" height="28" fill="black">
+<rect fill="white" x="6" y="6" width="28" height="28"/>
+<use xlink:href="#s0"/>
+</mask>
+<path d="M29 9C30.1046 9 31 9.89543 31 11V29C30.9999 30.1045 30.1045 31 29 31H11C9.89562 30.9999 9.00013 30.1044 9 29V11C9 9.89551 9.89554 9.00013 11 9H29ZM16.9004 16.9004V23.0996H23.0996V16.9004H16.9004Z" stroke-width="6" stroke="#F5F5F4" mask="url(#m)"/>
+<defs>
+<path id="s0" d="M29 9C30.1046 9 31 9.89543 31 11V29C30.9999 30.1045 30.1045 31 29 31H11C9.89562 30.9999 9.00013 30.1044 9 29V11C9 9.89551 9.89554 9.00013 11 9H29ZM16.9004 16.9004V23.0996H23.0996V16.9004H16.9004Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

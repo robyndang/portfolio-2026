@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redesigning a no-lose sports betting app · Robyn Dang</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Case study: redesigning a no-lose sports betting app, resulting in increased deposits and retention.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link rel="preload" href="Fonts/ClashGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>try { if (sessionStorage.getItem('portfolio.unlocked.cs3') !== '1') document.documentElement.classList.add('is-locked'); } catch (e) { document.documentElement.classList.add('is-locked'); }</script>
+  <script>try { if (sessionStorage.getItem('portfolio.fadeIn')) { sessionStorage.removeItem('portfolio.fadeIn'); document.documentElement.classList.add('is-entering'); } } catch (e) {}</script>
+</head>
+<body>
+<script src="icons.js"></script>
+<script src="loader.js"></script>
+
+<!-- Figma: Case Study (377:347016) -->
+<div class="cs-page">
+  <div class="cs-layout">
+    <!-- Desktop + tablet: Logo, Back to home and the Page Navigation Menu, 24px from the left, sticky on scroll.
+         Phones: logo + a menu icon (top right) that opens a drop-down back to the home page's Work, AI Builds
+         and About; a divider; then the section tabs. -->
+    <aside class="cs-aside" data-cs-menu>
+      <div class="cs-bar">
+        <a class="site-logo" href="index.html" aria-label="Robyn Dang, home"><svg aria-hidden="true"><use href="#i-logo"/></svg></a>
+        <a class="btn cs-back t-button" href="index.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to home
+        </a>
+        <button class="cs-menu__btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cs-menu-panel" data-cs-menu-btn>
+          <svg class="icon cs-menu__icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon cs-menu__icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <nav class="cs-menu__panel" id="cs-menu-panel" aria-label="Home page sections" hidden>
+        <a class="cs-menu__link t-button" href="index.html#work">Work</a>
+        <ul class="cs-menu__sub" aria-label="Case studies">
+          <li><a class="cs-menu__sublink t-sm" href="case-study-1.html">Redesigning batch flows for a new workspace</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-2.html">Redesigning video generation for a new workspace</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-3.html" aria-current="page">Redesigning a no-lose sports betting app</a></li>
+        </ul>
+        <a class="cs-menu__link t-button" href="index.html#ai-builds">AI Builds</a>
+        <a class="cs-menu__link t-button" href="index.html#about">About</a>
+      </nav>
+      <hr class="cs-aside__divider">
+      <nav class="cs-nav" data-cs-nav aria-label="Case study sections">
+        <a class="btn t-button" href="#overview" aria-current="true"><span>Overview</span></a>
+        <a class="btn t-button" href="#my-role"><span>My Role</span></a>
+        <a class="btn t-button" href="#outcome"><span>Outcome</span></a>
+        <a class="btn t-button" href="#constraints"><span>Constraints</span></a>
+        <a class="btn t-button" href="#iterations"><span>Insights</span></a>
+        <a class="btn t-button" href="#solution"><span>The Solution</span></a>
+        <a class="btn t-button" href="#reflection"><span>Reflection</span></a>
+      </nav>
+    </aside>
+
+    <main class="cs-main">
+      <header class="cs-header">
+        <h1 class="cs-title t-h1">Redesigning a no-lose sports betting app resulting in increased deposits and retention</h1>
+        <dl class="cs-meta">
+          <div class="cs-meta__row">
+            <div class="cs-meta__item"><dt class="t-sm">Date</dt><dd class="t-md">2025</dd></div>
+            <div class="cs-meta__item"><dt class="t-sm">Status</dt><dd class="t-md">Shipped</dd></div>
+            <div class="cs-meta__item"><dt class="t-sm">Platform</dt><dd class="t-md">Mobile app</dd></div>
+            <div class="cs-meta__item"><dt class="t-sm">Role</dt><dd class="t-md">Product Designer</dd></div>
+          </div>
+          <div class="cs-meta__item"><dt class="t-sm">Team</dt><dd class="t-md">Design reviews with Sabrina Wen, Uni Lin at Interlude (agency) and Layup’s team.</dd></div>
+        </dl>
+      </header>
+
+      <figure class="image-carousel" data-cs-media="single" data-glyph="play"></figure>
+
+      <!-- Overview -->
+      <section class="cs-section" id="overview" aria-labelledby="overview-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Overview</p>
+          <h2 class="t-h2" id="overview-h">Layup is a sports betting app where users never lose the money they bet</h2>
+        </div>
+        <div class="cs-text t-md">
+          <p>Layup funds prizes with interest earned on pooled user deposits. Users hit three daily picks to unlock a lottery, and the more they deposit, the more they can win with no possibility of losing money.</p>
+          <p>Since this was a new concept for a sports betting app users didn&#x27;t understand the game, felt their odds were low and payouts too small. They had no emotional investment because of predetermined picks so this led to high churn, and too few large deposits from ideal users, for Layup to be profitable.</p>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- My Role -->
+      <section class="cs-section" id="my-role" aria-labelledby="my-role-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">My Role</p>
+          <h2 class="t-h2" id="my-role-h">I owned the redesign of Layup&#x27;s Home and Onboarding</h2>
+        </div>
+        <p class="cs-text t-md">From analyzing where users dropped off and rethinking how to communicate the game, to designing the deposit, jackpot, referral and onboarding experiences.</p>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Outcome -->
+      <section class="cs-section" id="outcome" aria-labelledby="outcome-h">
+        <div class="cs-heading">
+          <h2 class="cs-overline t-sm" id="outcome-h">Outcome</h2>
+        </div>
+        <p class="cs-text t-md">These metrics were gathered 3 months after launching the update.</p>
+        <div class="cs-grid cs-grid--2">
+          <div class="cs-point"><h3 class="t-lg">Retention increased by 18%</h3><p class="t-md">suggesting users had more emotional investment in the app.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Number of deposits grew 7.3×</h3><p class="t-md">suggesting users had a clearer understanding of how their deposits related to their prizes.</p></div>
+          <div class="cs-point"><h3 class="t-lg">11% increase in sign-up</h3><p class="t-md">suggesting onboarding better communicated the benefits of playing.</p></div>
+        </div>
+        <figure class="image-carousel" data-cs-media="carousel" data-glyph="image">
+          <figcaption class="image-carousel__caption t-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</figcaption>
+        </figure>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Constraints -->
+      <section class="cs-section" id="constraints" aria-labelledby="constraints-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Constraints</p>
+          <h2 class="t-h2" id="constraints-h">Redesigning within a fixed, no-lose model</h2>
+        </div>
+        <div class="cs-grid cs-grid--2">
+          <div class="cs-point"><h3 class="t-lg">Predetermined picks</h3><p class="t-md">To operate legally as a sweepstakes rather than a licensed sportsbook, users couldn&#x27;t choose their own bets, so we had to create a sense of agency within randomized picks.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Revenue depends on deposits</h3><p class="t-md">Every decision had to encourage users to deposit more and keep it in the app.</p></div>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Insights -->
+      <section class="cs-section" id="iterations" aria-labelledby="iterations-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Insights</p>
+          <h2 class="t-h2" id="iterations-h">What the data told us</h2>
+        </div>
+        <div class="cs-grid cs-grid--2">
+          <div class="cs-point"><h3 class="t-lg">Users found the app confusing</h3><p class="t-md">65% of surveyed users rated the app &quot;kind of&quot; or &quot;very&quot; confusing.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Onboarding was losing most users</h3><p class="t-md">Only 30% of users who started onboarding signed up, and under 5% reached the deposit step.</p></div>
+          <div class="cs-point"><h3 class="t-lg">The first month decides retention</h3><p class="t-md">New-user retention dropped to 23.9% after one month and 5.3% by month three.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Referrals were gaining momentum</h3><p class="t-md">Users sending referrals grew from 32 to 340 a month between November and January, while invite links from the website and social media barely converted.</p></div>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- The Solution -->
+      <section class="cs-section" id="solution" aria-labelledby="solution-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">The Solution</p>
+          <h2 class="t-h2" id="solution-h">A clearer, more rewarding and more personal experience</h2>
+        </div>
+        <div class="cs-stack">
+          <figure class="image-carousel" data-cs-media="carousel" data-glyph="play"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Onboarding that builds investment</h3><p class="t-md">With most users dropping off before depositing, each step builds investment: users pick favourite teams for game-day notifications, add a referral, and are prompted to deposit early and turn on push notifications.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-glyph="play"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Personalized jackpots</h3><p class="t-md">Prize values felt unrealistic, so a Max Jackpot section now shows a prize based on each user&#x27;s deposit.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-glyph="play"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Making deposits easy to understand</h3><p class="t-md">The deposit table explained interest math users didn&#x27;t understand. I replaced it with one simple message: the more you deposit, the more you can win.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-glyph="play"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Giving users agency</h3><p class="t-md">Re-rolls and the option to change game gave users more control over if they won, and added emotional investment, while staying random enough to remain a sweepstakes.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-glyph="play"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Building anticipation and community with a live lottery</h3><p class="t-md">All users play the lottery together at a set time each day, turning it into a shared moment. Players gather in the Layup Discord to see who won and how much, building anticipation and a sense of community.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-glyph="play"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Encouraging referrals</h3><p class="t-md">To build on referral momentum, a Top Players section shows how much users earn from referrals, and referred users get a profit boost from day one.</p></figcaption></figure>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Reflection -->
+      <section class="cs-section" id="reflection" aria-labelledby="reflection-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Reflection</p>
+          <h2 class="t-h2" id="reflection-h">Focus on the message, not the medium</h2>
+        </div>
+        <div class="cs-text t-md">
+          <p>The interest table went through multiple rounds where it felt like we were going in circles. When I zoomed out, I realized users didn&#x27;t need a table at all. They only needed to understand that depositing more meant winning more.</p>
+          <p>It taught me not to hold too tightly to an original design just because that’s what the initial task asked of me. What a design needs to communicate matters more than the form it takes.</p>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Comments: the same thread as this case study's card on the home page (card-3) -->
+      <section class="cs-section cs-comments" id="comments" aria-labelledby="comments-h" data-inline-comments="card-3">
+        <h2 class="cs-comments__title t-h2" id="comments-h">Comments <span class="cs-comments__count t-lg" data-count>0</span><span class="comments__admin t-sm" data-admin hidden>Admin</span></h2>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- See more work -->
+      <section class="cs-section cs-more" aria-labelledby="more-h">
+        <h2 class="t-h2" id="more-h">See more work</h2>
+        <div class="cs-grid cs-grid--2">
+          <article class="card card--link case-card" data-card-id="card-2">
+            <a class="card__cover-link" href="case-study-2.html" aria-label="Redesigning video generation for a new workspace, resulting in increased generation activity"></a>
+            <div class="card__head">
+              <h3 class="card__title t-h3">Redesigning video generation for a new workspace</h3>
+              <p class="card__desc t-md">resulting in increased generation activity.</p>
+            </div>
+            <dl class="case-card__meta" style="margin:0">
+              <div class="meta"><dt class="t-sm">Date</dt><dd class="t-strong-md">2026</dd></div>
+              <div class="meta"><dt class="t-sm">Status</dt><dd class="t-strong-md">Shipped &amp; Live</dd></div>
+              <div class="meta"><dt class="t-sm">Platform</dt><dd class="t-strong-md">Web App</dd></div>
+              <div class="meta"><dt class="t-sm">Client</dt><dd class="t-strong-md">Raspberry AI</dd></div>
+            </dl>
+            <video class="case-card__img" src="assets/media/animate/thumbnail.mp4" poster="assets/media/animate/thumbnail-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
+            <div class="socials-bar" data-socials></div>
+          </article>
+          <article class="card card--link case-card" data-card-id="card-1">
+            <a class="card__cover-link" href="case-study-1.html" aria-label="Redesigning batch flows for a new workspace, leading to increased generation activity"></a>
+            <div class="card__head">
+              <h3 class="card__title t-h3">Redesigning batch flows for a new workspace</h3>
+              <p class="card__desc t-md">leading to increased generation activity.</p>
+            </div>
+            <dl class="case-card__meta" style="margin:0">
+              <div class="meta"><dt class="t-sm">Date</dt><dd class="t-strong-md">2026</dd></div>
+              <div class="meta"><dt class="t-sm">Status</dt><dd class="t-strong-md">Shipped &amp; Live</dd></div>
+              <div class="meta"><dt class="t-sm">Platform</dt><dd class="t-strong-md">Web App</dd></div>
+              <div class="meta"><dt class="t-sm">Client</dt><dd class="t-strong-md">Raspberry AI</dd></div>
+            </dl>
+            <video class="case-card__img" src="assets/media/batch/thumbnail.mp4" poster="assets/media/batch/thumbnail-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
+            <div class="socials-bar" data-socials></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <p class="t-strong-lg">Robyn Dang</p>
+      <p class="t-sm">Built with Figma &amp; Claude Code</p>
+    </div>
+    <div class="footer__links">
+      <a class="link-btn t-button" href="#" target="_blank" rel="noopener noreferrer" data-cursor-text="Open profile" data-cursor-icon="arrow-ne">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="link-btn t-button" href="mailto:hello@example.com" data-copy-email="hello@example.com" data-cursor-text="Copy email" data-cursor-done="Email copied">Email</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Figma: Cursor (Default / Hover / Hover + Text) -->
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<script src="script.js"></script>
+</body>
+</html>

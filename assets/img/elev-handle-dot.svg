@@ -1,0 +1,21 @@
+<svg width="50.5329" height="50.0196" viewBox="0 88.084 50.5329 50.0196" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Map Pin">
+<ellipse id="Ellipse 50" opacity="0.2" cx="25.2665" cy="109.094" rx="12.1349" ry="11.8315" fill="#9AAE6D"/>
+<g id="Ellipse 48" filter="url(#filter0_d_0_98)">
+<ellipse cx="25.2664" cy="109.094" rx="10.2664" ry="10.0098" fill="#FAFAF9"/>
+</g>
+<ellipse id="Ellipse 49" cx="25.2661" cy="109.094" rx="5.97767" ry="5.82823" fill="#9AAE6D"/>
+</g>
+<defs>
+<filter id="filter0_d_0_98" x="4.76837e-07" y="88.084" width="50.5329" height="50.0196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="7.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_98"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_98" result="shape"/>
+</filter>
+</defs>
+</svg>

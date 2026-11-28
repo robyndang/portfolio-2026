@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redesigning video generation · Robyn Dang</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Case study: redesigning video generation for a new workspace, resulting in increased generation activity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link rel="preload" href="Fonts/ClashGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>try { if (sessionStorage.getItem('portfolio.fadeIn')) { sessionStorage.removeItem('portfolio.fadeIn'); document.documentElement.classList.add('is-entering'); } } catch (e) {}</script>
+</head>
+<body>
+<script src="icons.js"></script>
+<script src="loader.js"></script>
+
+<!-- Figma: Case Study (371:340399) -->
+<div class="cs-page">
+  <div class="cs-layout">
+    <!-- Desktop + tablet: Logo, Back to home and the Page Navigation Menu, 24px from the left, sticky on scroll.
+         Phones: logo + a menu icon (top right) that opens a drop-down back to the home page's Work, AI Builds
+         and About; a divider; then the section tabs. -->
+    <aside class="cs-aside" data-cs-menu>
+      <div class="cs-bar">
+        <a class="site-logo" href="index.html" aria-label="Robyn Dang, home"><svg aria-hidden="true"><use href="#i-logo"/></svg></a>
+        <a class="btn cs-back t-button" href="index.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to home
+        </a>
+        <button class="cs-menu__btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cs-menu-panel" data-cs-menu-btn>
+          <svg class="icon cs-menu__icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon cs-menu__icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <nav class="cs-menu__panel" id="cs-menu-panel" aria-label="Home page sections" hidden>
+        <a class="cs-menu__link t-button" href="index.html#work">Work</a>
+        <ul class="cs-menu__sub" aria-label="Case studies">
+          <li><a class="cs-menu__sublink t-sm" href="case-study-1.html">Redesigning batch flows for a new workspace</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-2.html" aria-current="page">Redesigning video generation for a new workspace</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-3.html">Redesigning a no-lose sports betting app</a></li>
+        </ul>
+        <a class="cs-menu__link t-button" href="index.html#ai-builds">AI Builds</a>
+        <a class="cs-menu__link t-button" href="index.html#about">About</a>
+      </nav>
+      <hr class="cs-aside__divider">
+      <nav class="cs-nav" data-cs-nav aria-label="Case study sections">
+        <a class="btn t-button" href="#overview" aria-current="true"><span>Overview</span></a>
+        <a class="btn t-button" href="#my-role"><span>My Role</span></a>
+        <a class="btn t-button" href="#outcome"><span>Outcome</span></a>
+        <a class="btn t-button" href="#constraints"><span>Constraints</span></a>
+        <a class="btn btn--wrap t-button" href="#iterations"><span>Iterations &amp; Key Decisions</span></a>
+        <a class="btn t-button" href="#solution"><span>The Solution</span></a>
+        <a class="btn t-button" href="#reflection"><span>Reflection</span></a>
+      </nav>
+    </aside>
+
+    <main class="cs-main">
+      <header class="cs-header">
+        <h1 class="cs-title t-h1">Redesigning video generation for a new workspace resulting in increased generation activity</h1>
+        <dl class="cs-meta">
+          <div class="cs-meta__row">
+            <div class="cs-meta__item"><dt class="t-sm">Date</dt><dd class="t-md">2026</dd></div>
+            <div class="cs-meta__item"><dt class="t-sm">Status</dt><dd class="t-md">Shipped &amp; Live</dd></div>
+            <div class="cs-meta__item"><dt class="t-sm">Platform</dt><dd class="t-md">Web App</dd></div>
+            <div class="cs-meta__item"><dt class="t-sm">Role</dt><dd class="t-md">Product Designer</dd></div>
+          </div>
+          <div class="cs-meta__item"><dt class="t-sm">Team</dt><dd class="t-md">Design reviews with Sabrina Wen and Nicole Chou at Interlude (agency), and Raspberry AI’s designers, PMs and engineers.</dd></div>
+        </dl>
+      </header>
+
+      <figure class="image-carousel" data-cs-media="single" data-items="animate/thumbnail.mp4" data-alt="Animate in Boards"></figure>
+
+      <!-- Overview -->
+      <section class="cs-section" id="overview" aria-labelledby="overview-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Overview</p>
+          <h2 class="t-h2" id="overview-h">How might we make video generation more flexible and intuitive within Boards to increase generations?</h2>
+        </div>
+        <div class="cs-text t-md">
+          <p>Raspberry AI accelerates retail design workflows for brands such as Adidas and Polo. As Raspberry AI transitioned from Classic&#x27;s page-based tools to Boards&#x27; unified canvas workspace, Animate needed to be reimagined for a fundamentally different working environment.</p>
+          <p>This meant more than simply relocating the existing video editor. I needed to rethink how users would generate, organize and edit clips within a node-based canvas, while determining which established video-editing conventions to retain, which usability gaps from Classic to address, and what new capabilities could unlock more creative possibilities and encourage greater use of Animate.</p>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- My Role -->
+      <section class="cs-section" id="my-role" aria-labelledby="my-role-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">My Role</p>
+          <h2 class="t-h2" id="my-role-h">I owned the end-to-end product design for Animate in Boards</h2>
+        </div>
+        <p class="cs-text t-md">From defining how video generation and timeline editing would work to introducing the controls needed for more ambitious video projects.</p>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Outcome -->
+      <section class="cs-section" id="outcome" aria-labelledby="outcome-h">
+        <div class="cs-heading">
+          <h2 class="cs-overline t-sm" id="outcome-h">Outcome</h2>
+        </div>
+        <div class="cs-grid cs-grid--2">
+          <div class="cs-point"><h3 class="t-lg">91% Share of generations</h3><p class="t-md">Boards accounted for 91% of all Animate generations in September 2026.</p></div>
+          <div class="cs-point"><h3 class="t-lg">3 months to overtake Classic in generations</h3><p class="t-md">Boards surpassed Classic in monthly Animate generation volume within 3 months of launch.</p></div>
+          <div class="cs-point"><h3 class="t-lg">87% Decline in Classic generations</h3><p class="t-md">Classic Animate generations declined by 87% from their January 2026 peak by September 2026 suggesting a successful migration to Boards.</p></div>
+          <div class="cs-point"><h3 class="t-lg">8× Growth in generations</h3><p class="t-md">Boards generation volume grew approximately 8× between launch in March and September 2026.</p></div>
+        </div>
+        <figure class="image-carousel" data-cs-media="single" data-items="animate/outcome.jpg">
+            <figcaption class="image-carousel__caption t-sm">For exact numbers, book a call to see portfolio presentation.</figcaption>
+        </figure>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Constraints -->
+      <section class="cs-section" id="constraints" aria-labelledby="constraints-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Constraints</p>
+          <h2 class="t-h2" id="constraints-h">Adapting video editing to a canvas-based workspace</h2>
+        </div>
+        <div class="cs-grid cs-grid--3">
+          <div class="cs-point"><h3 class="t-lg">Advocating for greater creative control</h3><p class="t-md">Pushing beyond basic usability improvements to introduce more capable editing tools within a tight deadline.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Connecting two environments</h3><p class="t-md">Creating a seamless transition between the canvas and timeline editor.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Balancing accessibility and familiarity</h3><p class="t-md">Making video editing intuitive for beginners without alienating experienced editors.</p></div>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Iterations & Key Decisions -->
+      <section class="cs-section" id="iterations" aria-labelledby="iterations-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Iterations</p>
+          <h2 class="t-h2" id="iterations-h">Exploring the right editing experience</h2>
+        </div>
+        <figure class="image-carousel" data-cs-media="carousel" data-alt="Exploring the right editing experience"
+                data-items="animate/keeping-editing-separate-from-the-canvas.jpg animate/connecting-clips-through-the-canvas.jpg">
+          <figcaption class="image-carousel__caption t-sm" data-cap="0">I considered placing editing tools directly on the canvas, but this risked cluttering the workspace.</figcaption>
+          <figcaption class="image-carousel__caption t-sm" data-cap="1">I explored using separate nodes connected to form a timeline, but this introduced unnecessary complexity.</figcaption>
+        </figure>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- The Solution -->
+      <section class="cs-section" id="solution" aria-labelledby="solution-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">The Solution</p>
+          <h2 class="t-h2" id="solution-h">Building a more flexible video creation workflow</h2>
+        </div>
+        <div class="cs-stack">
+          <figure class="image-carousel" data-cs-media="single" data-items="animate/a-dedicated-space-for-timeline-editing.mp4"><figcaption class="image-carousel__text"><h3 class="t-strong-md">A dedicated space for timeline editing</h3><p class="t-md">Users can generate video directly from an image on the canvas, with the option to access a dedicated editing environment for more ambitious video projects.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="single" data-items="animate/creating-continuity-between-generations.jpg"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Creating continuity between generations</h3><p class="t-md">Allowing users to use the final frame of one clip as the first frame of the next created continuity between generations. This gave users greater control over scene transitions, audio synchronization and the creation of longer advertising videos beyond short-form content.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="single" data-items="animate/making-clip-regeneration-easier.mp4"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Making clip regeneration easier</h3><p class="t-md">The generation node updates to reflect the clip selected in the timeline, including its original prompt and settings. Users can then adjust those inputs and generate a variation without having to start from scratch.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="animate/slice-cursor.mp4 animate/magnetic-snapping.mp4 animate/clip-linking.mp4 animate/timeline-zoom.mp4 animate/track-controls.mp4"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Giving users greater editing control</h3><p class="t-md">I pushed to include familiar video-editing controls that would make the timeline more capable and flexible.</p><p class="t-md">Drawing on established editing conventions, I introduced Slice cursor: Split clips into smaller segments.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Giving users greater editing control</h3><p class="t-md">Magnetic snapping: Automatically align clips when moving them along the timeline.</p></figcaption><figcaption class="image-carousel__text" data-cap="2"><h3 class="t-strong-md">Giving users greater editing control</h3><p class="t-md">Clip linking: Group video and audio clips so they move together.</p></figcaption><figcaption class="image-carousel__text" data-cap="3"><h3 class="t-strong-md">Giving users greater editing control</h3><p class="t-md">Timeline zoom: Adjust the view for either precise edits or a broader overview.</p></figcaption><figcaption class="image-carousel__text" data-cap="4"><h3 class="t-strong-md">Giving users greater editing control</h3><p class="t-md">Track controls: Lock and hide tracks, mute audio, upload media and record audio directly into the timeline.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="single" data-items="animate/giving-users-greater-editing-control.jpg"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Giving users more flexibility over their final output</h3><p class="t-md">I also advocated for selectable video resolutions and formats.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="single" data-items="animate/an-organized-way-to-manage-multiple-clips.mp4"><figcaption class="image-carousel__text"><h3 class="t-strong-md">An organized way to manage multiple clips</h3><p class="t-md">When a timeline contains multiple clips, its canvas preview becomes a stack of images rather than a single thumbnail. Users can drag clips from other nodes or standalone generations into the stack to copy them to an existing timeline keeping the canvas organized and collaborative.</p></figcaption></figure>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Reflection -->
+      <section class="cs-section" id="reflection" aria-labelledby="reflection-h">
+        <div class="cs-heading">
+          <p class="cs-overline t-sm">Reflection</p>
+          <h2 class="t-h2" id="reflection-h">Familiar conventions, expanded possibilities</h2>
+        </div>
+        <div class="cs-text t-md">
+          <p>This project reinforced that designing a familiar experience in a new environment doesn&#x27;t mean simply replicating what already exists.</p>
+          <p>While established video-editing conventions provided a strong foundation, I found opportunities to extend the experience beyond Classic. In particular, supporting continuous clip generation shifted Animate from a tool for creating isolated short-form videos toward a workflow capable of supporting longer advertising content.</p>
+        </div>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- Comments: the same thread as this case study's card on the home page (card-2) -->
+      <section class="cs-section cs-comments" id="comments" aria-labelledby="comments-h" data-inline-comments="card-2">
+        <h2 class="cs-comments__title t-h2" id="comments-h">Comments <span class="cs-comments__count t-lg" data-count>0</span><span class="comments__admin t-sm" data-admin hidden>Admin</span></h2>
+      </section>
+
+      <hr class="cs-divider">
+
+      <!-- See more work -->
+      <section class="cs-section cs-more" aria-labelledby="more-h">
+        <h2 class="t-h2" id="more-h">See more work</h2>
+        <div class="cs-grid cs-grid--2">
+          <article class="card card--link case-card" data-card-id="card-1">
+            <a class="card__cover-link" href="case-study-1.html" aria-label="Redesigning batch flows for a new workspace, leading to increased generation activity"></a>
+            <div class="card__head">
+              <h3 class="card__title t-h3">Redesigning batch flows for a new workspace</h3>
+              <p class="card__desc t-md">leading to increased generation activity.</p>
+            </div>
+            <dl class="case-card__meta" style="margin:0">
+              <div class="meta"><dt class="t-sm">Date</dt><dd class="t-strong-md">2026</dd></div>
+              <div class="meta"><dt class="t-sm">Status</dt><dd class="t-strong-md">Shipped &amp; Live</dd></div>
+              <div class="meta"><dt class="t-sm">Platform</dt><dd class="t-strong-md">Web App</dd></div>
+              <div class="meta"><dt class="t-sm">Client</dt><dd class="t-strong-md">Raspberry AI</dd></div>
+            </dl>
+            <video class="case-card__img" src="assets/media/batch/thumbnail.mp4" poster="assets/media/batch/thumbnail-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
+            <div class="socials-bar" data-socials></div>
+          </article>
+          <article class="card card--link case-card" data-card-id="card-3">
+            <a class="card__cover-link" href="case-study-3.html" aria-label="Redesigning a no-lose sports betting app, resulting in increased deposits and retention"></a>
+            <div class="card__head">
+              <h3 class="card__title t-h3">Redesigning a no-lose sports betting app</h3>
+              <p class="card__desc t-md">resulting in increased deposits and retention.</p>
+            </div>
+            <dl class="case-card__meta" style="margin:0">
+              <div class="meta"><dt class="t-sm">Date</dt><dd class="t-strong-md">2025</dd></div>
+              <div class="meta"><dt class="t-sm">Status</dt><dd class="t-strong-md">Shipped</dd></div>
+              <div class="meta"><dt class="t-sm">Platform</dt><dd class="t-strong-md">Mobile</dd></div>
+              <div class="meta"><dt class="t-sm">Client</dt><dd class="t-strong-md">Layup</dd></div>
+            </dl>
+            <img class="case-card__img" src="assets/media/layup/thumbnail.jpg" alt="" loading="lazy">
+            <div class="socials-bar" data-socials></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <p class="t-strong-lg">Robyn Dang</p>
+      <p class="t-sm">Built with Figma &amp; Claude Code</p>
+    </div>
+    <div class="footer__links">
+      <a class="link-btn t-button" href="#" target="_blank" rel="noopener noreferrer" data-cursor-text="Open profile" data-cursor-icon="arrow-ne">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="link-btn t-button" href="mailto:hello@example.com" data-copy-email="hello@example.com" data-cursor-text="Copy email" data-cursor-done="Email copied">Email</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Figma: Cursor (Default / Hover / Hover + Text) -->
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
