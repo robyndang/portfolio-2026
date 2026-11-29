@@ -98,7 +98,7 @@
   // Opened directly (typed URL, new tab, refresh): ask here, and go home on Cancel
   if (document.documentElement.classList.contains('is-locked')) {
     if (isUnlocked()) document.documentElement.classList.remove('is-locked');
-    else openGate(() => document.documentElement.classList.remove('is-locked'), null, () => goTo(new URL('index.html', location.href)));
+    else openGate(() => document.documentElement.classList.remove('is-locked'), null, () => goTo(new URL('./', location.href)));
   }
   // Coming back with the browser's Back button can restore the faded-out page from memory: show it again
   window.addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
