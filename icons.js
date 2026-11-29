@@ -102,15 +102,6 @@ document.body.insertAdjacentHTML('afterbegin', `
   <symbol id="i-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path vector-effect="non-scaling-stroke" d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/>
   </symbol>
-  <symbol id="i-arrow-up-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path vector-effect="non-scaling-stroke" d="M12 4L4 12H8.5V20H15.5V12H20L12 4Z"/>
-  </symbol>
-  <symbol id="i-backspace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path vector-effect="non-scaling-stroke" d="M8 5H20C20.5523 5 21 5.44772 21 6V18C21 18.5523 20.5523 19 20 19H8L2 12L8 5ZM11 9L17 15M17 9L11 15"/>
-  </symbol>
-  <symbol id="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path vector-effect="non-scaling-stroke" d="M20 5V12C20 13.1046 19.1046 14 18 14H5M9 10L5 14L9 18"/>
-  </symbol>
   <!-- Logo: the four-leaf clover (Figma "logo", 40×40) -->
   <symbol id="i-logo" viewBox="0 0 40 40" fill="currentColor">
     <path d="M29.6639 27.0522C25.8172 27.0522 21.8281 22.6446 21.8281 20C21.8281 17.3554 25.8172 12.9478 29.6639 12.9478C33.5107 12.9478 37.4998 17.3554 37.4998 20C37.4998 22.6446 33.5107 27.0522 29.6639 27.0522Z"/>

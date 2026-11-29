@@ -983,13 +983,13 @@
        (one line, tap to expand) and white carousel dots.
      - Comments open as a sheet; the media shrinks above it (still filling that height) and the arrows
        move between posts, switching to that post's comments.
-     - Typing: only the comment box shows, above the keyboard, with a dark overlay over the media; slides
-       are locked. Desktop browsers previewing the phone layout get an on-page keyboard.
+     - Typing: only the comment box shows, above the phone's keyboard, with a dark overlay over the media;
+       slides are locked.
      - Case study and AI Build cards keep going to their pages; their comment button opens the sheet.
      ====================================================================== */
   // Phones and tablets (≤ 1099px) share the full-screen viewer and comments sheet
   const root_isMobile = () => document.documentElement.classList.contains('is-mobile') || matchMedia('(max-width: 1099px)').matches;
-  let mStage = null, mKeyboard = null, mWired = false, mNative = false, mPlaceVol = null, mTypingAt = 0;
+  let mStage = null, mWired = false, mPlaceVol = null, mTypingAt = 0;
 
   const ICON = (id, extra = '') => `<svg class="icon ${extra}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
@@ -1140,63 +1140,26 @@
     }
   }
 
-  /* ---- Typing view + on-page keyboard (shown only when the device brings no keyboard of its own) ---- */
+  /* ---- Typing view: the comment box sits above the phone's own keyboard ---- */
   function enterTyping() {
     if (modal.classList.contains('is-typing')) return;
     modal.classList.add('is-typing');
     mTypingAt = performance.now();
-    if (!mKeyboard) buildKeyboard();
-    mNative = false;
-    modal.classList.remove('kb-preview');
-    setTimeout(() => {
-      const vv = window.visualViewport;
-      mNative = !!vv && vv.height < window.innerHeight * 0.85;
-      modal.classList.toggle('kb-preview', !mNative);
-      fitKeyboard();
-    }, 320);
+    setTimeout(fitKeyboard, 320); // the keyboard has slid up by now
   }
   function exitTyping() {
     if (!modal || !modal.classList.contains('is-typing')) return;
-    modal.classList.remove('is-typing', 'kb-preview');
+    modal.classList.remove('is-typing');
     modal.style.setProperty('--kb', '0px');
     $('.comments__input', modal).style.height = ''; // typing stretched it; back to one line
     if (modal.contains(document.activeElement)) document.activeElement.blur();
   }
+  // Keep the comment box above the device keyboard (the part of the window the visual viewport no longer covers)
   function fitKeyboard() {
     if (!modal || !modal.classList.contains('is-typing')) return;
     const vv = window.visualViewport;
-    const kb = mNative && vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : (mKeyboard?.offsetHeight || 0);
+    const kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
     modal.style.setProperty('--kb', `${Math.round(kb)}px`);
-  }
-  function buildKeyboard() {
-    mKeyboard = document.createElement('div');
-    mKeyboard.className = 'mkbd';
-    mKeyboard.setAttribute('aria-hidden', 'true');
-    const rows = ['1234567890', 'qwertyuiop', 'asdfghjkl', '⇧zxcvbnm⌫', '#,␣.↵'];
-    mKeyboard.innerHTML = rows.map((r, ri) => `<div class="mkbd__row mkbd__row--${ri}">${[...r].map((k) => {
-      const special = { '⇧': ['shift', ICON('arrow-up-key')], '⌫': ['back', ICON('backspace')], '#': ['sym', '!#1'], '␣': ['space', 'space'], '↵': ['enter', ICON('enter')] }[k];
-      return special ? `<button class="mkbd__key mkbd__key--${special[0]}" type="button" tabindex="-1" data-k="${special[0]}">${special[1]}</button>`
-        : `<button class="mkbd__key" type="button" tabindex="-1" data-k="${k}">${k}</button>`;
-    }).join('')}</div>`).join('');
-    modal.append(mKeyboard);
-    let shift = false;
-    const target = () => (modal.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) ? document.activeElement : $('.comments__input', modal);
-    mKeyboard.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the caret in the field
-    mKeyboard.addEventListener('click', (e) => {
-      const key = e.target.closest('[data-k]');
-      if (!key) return;
-      const el = target(); el.focus();
-      const k = key.dataset.k;
-      const s0 = el.selectionStart ?? el.value.length, s1 = el.selectionEnd ?? el.value.length;
-      const put = (txt) => { el.value = el.value.slice(0, s0) + txt + el.value.slice(s1); el.setSelectionRange(s0 + txt.length, s0 + txt.length); };
-      if (k === 'shift') { shift = !shift; mKeyboard.classList.toggle('is-shift', shift); return; }
-      if (k === 'sym') return;
-      if (k === 'back') { if (s0 === s1 && s0 > 0) { el.value = el.value.slice(0, s0 - 1) + el.value.slice(s1); el.setSelectionRange(s0 - 1, s0 - 1); } else put(''); }
-      else if (k === 'enter') { if (el.matches('[data-name]')) { $('.comments__input', modal).focus(); return; } put('\n'); }
-      else if (k === 'space') put(' ');
-      else { put(shift ? k.toUpperCase() : k); if (shift) { shift = false; mKeyboard.classList.remove('is-shift'); } }
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-    });
   }
 
   function openComments(card, trigger, opts = {}) {

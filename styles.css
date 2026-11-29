@@ -1348,8 +1348,8 @@ body::before {
 }
 
 /* ==========================================================================
-   Phone views — card viewer, comments sheet, typing + keyboard (Figma 286:9372 / 8843 / 9031 / 9165)
-   8-point grid. script.js: openMobile / buildViewer / enterTyping / buildKeyboard.
+   Phone views — card viewer, comments sheet, typing (Figma 286:9372 / 8843 / 9031 / 9165)
+   8-point grid. script.js: openMobile / buildViewer / enterTyping.
    ========================================================================== */
 @media (max-width: 1099px) {
   /* Elevation Graph drag handle: under the header; swipe down to open, up to fold */
@@ -1531,45 +1531,6 @@ body::before {
   .is-typing .mviewer { height: var(--sheet-top, 280px); }
   .is-typing .mviewer::after { content: ""; position: absolute; inset: 0; z-index: 4; background: rgba(12, 11, 9, 0.6); }
   .is-typing .mviewer :is(.carousel__arrow, .dots) { pointer-events: none; }
-
-  /* On-page keyboard (preview only — real phones use their own) */
-  .mkbd {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 4;
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-    padding: 8px 4px 24px;
-    background: var(--neutral-200);
-    border-top: 1px solid var(--base-border-divider-light);
-  }
-  .kb-preview.is-typing .mkbd { display: flex; }
-  .mkbd__row { display: flex; gap: 4px; justify-content: center; }
-  .mkbd__row--2 { padding: 0 16px; }
-  .mkbd__key {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: var(--base-background-surface);
-    box-shadow: var(--dropshadow-small);
-    color: var(--base-text-default);
-    font: 400 18px/1 var(--font-body);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-  }
-  .mkbd__key:active { background: var(--neutral-300); }
-  .mkbd.is-shift .mkbd__key:not([data-k="shift"]):not([data-k="back"]):not([data-k="sym"]):not([data-k="space"]):not([data-k="enter"]) { text-transform: uppercase; }
-  .mkbd__key .icon { width: 20px; height: 20px; }
-  .mkbd__key--shift, .mkbd__key--back, .mkbd__key--sym, .mkbd__key--enter { flex: 1.5 1 0; background: var(--neutral-300); font-size: 14px; }
-  .mkbd.is-shift .mkbd__key--shift { background: var(--base-background-surface); color: var(--component-primary-text-default); }
-  .mkbd__key--space { flex: 5 1 0; font-size: 14px; color: var(--base-text-overline); }
 }
 
 /* "Link copied" feedback (script.js tapLabel): a small text pill above the button */
