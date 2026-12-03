@@ -2279,6 +2279,11 @@ html.has-fs .carousel:has(.is-fs), html.has-fs .image-carousel:has(.is-fs) { z-i
   .htrack .carousel--portrait .carousel__viewport { aspect-ratio: 1; }
 }
 
-/* Hobbies (the last social card): its photos fit inside the frame, whole, on content-bg — never cropped */
-.social-card[data-fit-images] .carousel__track > img,
-.htrack .social-card[data-fit-images] .carousel--portrait .carousel__track > img { object-fit: contain; background: var(--base-background-content-bg); }
+/* Hobbies (the last social card): its photos fill the frame on desktop and tablet (cropped), and fit inside it
+   on phones (whole, on content-bg) */
+@media (min-width: 700px) {
+  .social-card[data-fit-images] .carousel__track > img { object-fit: cover; }
+}
+@media (max-width: 699px) {
+  .htrack .social-card[data-fit-images] .carousel--portrait .carousel__track > img { object-fit: contain; background: var(--base-background-content-bg); }
+}
