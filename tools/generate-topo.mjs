@@ -14,11 +14,11 @@ const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const js = readFileSync(join(ROOT, 'script.js'), 'utf8');
 
 /* ---------------- Map extent (canvas px; the 1440px canvas sits at x 0 → 1440) ---------------- */
-const X0 = -400, X1 = 1840, Y0 = 0, Y1 = 4700;
+const X0 = -400, X1 = 1840, Y0 = 0, Y1 = 5700;
 const CELL = 8;
-const ROUTE_ORIGIN = { x: 85.003, y: 1049.888 };
+const ROUTE_ORIGIN = { x: 45.284, y: 994.874 };
 // Must match script.js: scroll states (route distance from the top) ↔ Elevation Graph handle x
-const S_STATE_PTS = [[144.12, 1050.72], [144.12, 1050.72], [153.56, 2488.21], [185.74, 3117.98]];
+const S_STATE_PTS = [[144.617, 996.719], [144.617, 996.719], [152.996, 3433.813], [216.496, 4077.479]];
 const X_STATES = [0, 0.04, 78.35, 112.26, 201.69];
 const X_MAX = 201.69, START_ELEV = 20, MAX_ELEV = 2408;
 
@@ -104,6 +104,8 @@ const LAKE_CANDIDATES = [
   [30, 1450, 36], [300, 1270, 24], [-40, 1900, 50], [1430, 2440, 40], [1395, 3350, 46], [20, 3020, 34],
   [-110, 4180, 70], [360, 4560, 52], [760, 4620, 40], [1290, 4600, 44], [1780, 3250, 80], [1750, 1000, 66],
   [-330, 300, 70], [-330, 4400, 60], [1800, 4500, 70], [610, 3820, 60], [900, 2350, 70],
+  // the longer page (Figma 508:186892 runs to 5510px)
+  [-200, 5000, 72], [1500, 4950, 60], [320, 5560, 50], [1320, 5600, 52], [1760, 5300, 70], [-320, 5450, 60], [700, 5150, 44],
 ];
 const lakes = LAKE_CANDIDATES.filter(([x, y, r]) => distToRoute(x, y) > r * 1.8 + 60);
 

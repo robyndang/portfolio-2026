@@ -1,8 +1,9 @@
 // Generates assets/img/topo-mobile.svg — the phone's topographic map (Figma 300:3361).
 //
-//   node tools/generate-topo-mobile.mjs
+//   node tools/generate-topo-mobile.mjs          → topo-mobile.svg (screens up to 667px tall)
+//   node tools/generate-topo-mobile.mjs --tall   → topo-mobile-tall.svg (taller screens: their own route)
 //
-// The phone layout runs sideways: one strip 4,002 × 844 design px with the hero, every card and the end screen,
+// The phone layout runs sideways: one strip 4,125 design px wide (375px screens) with the hero, every card and the end screen,
 // and its own route (script.js M_ROUTE_D). Current Position rides that route under the middle of the screen,
 // and the Elevation Graph shows the same distance it does today for each scroll position. The terrain is built
 // so that along the route the ground height equals the graph's elevation at that point, with procedural relief,
@@ -17,11 +18,11 @@ const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const js = readFileSync(join(ROOT, 'script.js'), 'utf8');
 
 /* ---------------- Map extent (canvas px; the 1440px canvas sits at x 0 → 1440) ---------------- */
-const X0 = -200, X1 = 4202, Y0 = 0, Y1 = 844; // strip design px (y = the 844px screen)
+const X0 = -200, X1 = 4325, Y0 = -500, Y1 = 700; // strip design px; y from the route's top (script.js M_TOPO)
 const CELL = 6;
-const ROUTE_ORIGIN = { x: 85.003, y: 1049.888 };
+const ROUTE_ORIGIN = { x: 45.284, y: 994.874 }; // desktop route (Figma 508:193073)
 // Must match script.js: scroll states (route distance from the top) ↔ Elevation Graph handle x
-const S_STATE_PTS = [[144.12, 1050.72], [144.12, 1050.72], [153.56, 2488.21], [185.74, 3117.98]];
+const S_STATE_PTS = [[144.617, 996.719], [144.617, 996.719], [152.996, 3433.813], [216.496, 4077.479]];
 const X_STATES = [0, 0.04, 78.35, 112.26, 201.69];
 const X_MAX = 201.69, START_ELEV = 20, MAX_ELEV = 2408;
 
@@ -96,25 +97,26 @@ for (let i = 1; i < S_STATES.length; i++) S_STATES[i] = Math.max(S_STATES[i], S_
 const xForS = (s) => { for (let i = 0; i < 4; i++) if (s <= S_STATES[i + 1]) return lerp(X_STATES[i], X_STATES[i + 1], clamp((s - S_STATES[i]) / (S_STATES[i + 1] - S_STATES[i]), 0, 1)); return X_MAX; };
 /* ---------------- The phone route, with the graph's elevation at each point ---------------- */
 // Must match script.js initMobile: M_ROUTE_D / M_ROUTE_ORIGIN, and the scroll → route distance pacing
-// (MM.sKeys at 390px wide: first AI Build card, first About card, last card).
-const M_D = js.match(/const M_ROUTE_D = '([^']+)'/)[1];
-const M_ORIGIN = { x: 178.8584, y: 102.9121 };
-const M_KEYS = [0, 1448, 2164, 3238], M_VALS = [0, S_STATES[2], S_STATES[3], L];
+// (MM.sKeys at 375px wide ÷ MM.ax, in design px: first AI Build card, first About card, last card).
+const TALL = process.argv.includes('--tall');
+const M_D = js.match(TALL ? /const M_ROUTE_D_TALL = '([^']+)'/ : /const M_ROUTE_D_SHORT = '([^']+)'/)[1];
+const M_ORIGIN = { x: TALL ? 179.7004 : 183.7004, y: 0 };
+const M_KEYS = [0, 1503.5, 2246.5, 3361.2], M_VALS = [0, S_STATES[2], S_STATES[3], L];
 const sForScroll = (x) => {
   if (x <= M_KEYS[0]) return 0;
   for (let i = 0; i < 3; i++) if (x <= M_KEYS[i + 1]) return lerp(M_VALS[i], M_VALS[i + 1], (x - M_KEYS[i]) / (M_KEYS[i + 1] - M_KEYS[i]));
   return L;
 };
 const mroute = resample(flatten(M_D).reverse(), 2).pts.map(([x, y]) => [x + M_ORIGIN.x, y + M_ORIGIN.y]); // start → end
-// Current Position is over a point when the point is at the screen's middle: scroll = x − 195
-const routeE = mroute.map(([x]) => elevAtX(xForS(sForScroll(clamp(x - 195, 0, 3612)))));
+// Current Position is over a point when the point is at the screen's middle: scroll = x − 187.5
+const routeE = mroute.map(([x]) => elevAtX(xForS(sForScroll(clamp(x - 187.5, 0, 3750)))));
 const coarse = mroute.filter((_, i) => i % 4 === 0).map((p, k) => [p[0], p[1], routeE[k * 4]]);
 
 /* ---------------- Lakes (kept well clear of the trail) ---------------- */
 const distToRoute = (x, y) => { let bd = Infinity; for (const p of coarse) { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) bd = d; } return Math.sqrt(bd); };
 const LAKE_CANDIDATES = [];
 for (let n = 0; n < 400 && LAKE_CANDIDATES.length < 26; n++) {
-  const x = X0 + 40 + rand() * (X1 - X0 - 80), y = 30 + rand() * (Y1 - 60), r = 20 + rand() * 38;
+  const x = X0 + 40 + rand() * (X1 - X0 - 80), y = Y0 + 30 + rand() * (Y1 - Y0 - 60), r = 20 + rand() * 38;
   if (LAKE_CANDIDATES.some(([lx, ly, lr]) => Math.hypot(x - lx, y - ly) < (r + lr) * 2.4)) continue;
   LAKE_CANDIDATES.push([x, y, r]);
 }
@@ -210,8 +212,8 @@ const len = (p) => p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0],
 const toPath = (lines) => lines.map(({ pts, closed }) => {
   const p = simplify(chaikin(pts, closed));
   const ox = X0, r = (v) => Math.round(v * 10) / 10;
-  let s = `M${r(p[0][0] - ox)} ${r(p[0][1])}`, px = r(p[0][0] - ox), py = r(p[0][1]);
-  for (let i = 1; i < p.length; i++) { const x = r(p[i][0] - ox), y = r(p[i][1]); s += `l${r(x - px)} ${r(y - py)}`; px = x; py = y; }
+  let s = `M${r(p[0][0] - ox)} ${r(p[0][1] - Y0)}`, px = r(p[0][0] - ox), py = r(p[0][1] - Y0);
+  for (let i = 1; i < p.length; i++) { const x = r(p[i][0] - ox), y = r(p[i][1] - Y0); s += `l${r(x - px)} ${r(y - py)}`; px = x; py = y; }
   return s + (closed ? 'z' : '');
 }).join('').replace(/ -/g, '-').replace(/(\D)0\./g, '$1.');
 
@@ -244,7 +246,7 @@ const water = contours(W, 0).filter((l) => len(l.pts) > 20).map((l) => ({ ...l, 
 // Figma Color Use: base/background/topo-lines (Brown/200), topo-water-fill (Teal/100), topo-water-lines (Teal/200)
 const C = { minor: '#e7dfcf', index: '#e7dfcf', water: '#e8f1f6', shore: '#bdd8e5', stream: '#bdd8e5' };
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${X1 - X0}" height="${Y1 - Y0}" viewBox="0 0 ${X1 - X0} ${Y1 - Y0}" preserveAspectRatio="none">
-<!-- Generated by tools/generate-topo-mobile.mjs — contours 20 m, index 100 m. Map x 0 = strip x ${X0} (390 × 844 design px). -->
+<!-- Generated by tools/generate-topo-mobile.mjs — contours 20 m, index 100 m. Map x 0 = strip x ${X0} (375px screens; y 0 = ${Y0}px from the route top). -->
 <g fill="none" stroke-linejoin="round" stroke-linecap="round">
 <path stroke="${C.minor}" stroke-width="1" d="${toPath(minor)}"/>
 <path stroke="${C.index}" stroke-width="1.5" d="${toPath(index)}"/>
@@ -253,7 +255,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${X1 - X0}" height="
 <path fill="${C.water}" stroke="${C.shore}" stroke-width="1.25" d="${toPath(water)}"/>
 </svg>
 `;
-writeFileSync(join(ROOT, 'assets/img/topo-mobile.svg'), svg);
+writeFileSync(join(ROOT, TALL ? 'assets/img/topo-mobile-tall.svg' : 'assets/img/topo-mobile.svg'), svg);
 const along = mroute.filter((_, i) => i % 50 === 0).map(([x, y], k) => Math.round(hAt(x, y) - routeE[k * 50]));
 console.log(`topo-mobile.svg ${(svg.length / 1024).toFixed(0)} KB · ${minor.length + index.length} contours · ${lakes.length} lakes · ${streams.length} streams`);
 console.log('ground − graph elevation along the route (m), every 100 px:', along.join(' '));

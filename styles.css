@@ -233,16 +233,16 @@ body::before {
   width: 1440px;
   margin: 0 auto;
   padding-top: 493px;
-  min-height: 4334px;   /* + footer margin 41 → footer at y 4375 like Figma; the route ends inside the footer */
+  min-height: 5329px;   /* + footer margin 41 → footer at y 5370 like Figma; the route ends inside the footer */
 }
 
 /* Figma: route (335:34459) — inlined SVG so script.js can measure the path */
 .route {
   position: absolute;
-  left: 85.003px;   /* Figma Vector 17 (394:562673) */
-  top: 1049.888px;
-  width: 916.41px;
-  height: 3379.5px;
+  left: 45.284px;   /* Figma Vector 19 (508:193073) */
+  top: 994.874px;
+  width: 1016.377px;
+  height: 4427.827px;
   overflow: visible;
   pointer-events: none;
 }
@@ -258,9 +258,9 @@ body::before {
 
 /* Figma: Work / AI Builds / About Map Pin (36×36) */
 .map-pin { position: absolute; width: 40px; height: 40px; pointer-events: none; }   /* Figma: Map Pins (421:562978) */
-.map-pin--work      { left: 124.12px; top: 1030.72px; }
-.map-pin--ai-builds { left: 132.5px;  top: 2469px; }
-.map-pin--about     { left: 166.5px;  top: 3098px; }
+.map-pin--work      { left: 124.617px; top: 976.719px; }   /* Figma 508:186934 */
+.map-pin--ai-builds { left: 132.996px; top: 3413.813px; }  /* 508:186932 */
+.map-pin--about     { left: 196.496px; top: 4057.479px; }  /* 508:186933 */
 
 /* Figma: Current Position (on map). JS sets translate(x,y) to a point on the route and
    rotates the heading cone along the direction of travel. Origin = centre of the dot. */
@@ -337,9 +337,11 @@ body::before {
   width: 100%;
   align-items: start;
 }
-.grid--about { width: 1000px; }
-.grid--about > :nth-child(-n+2) { align-self: stretch; }
-.grid > .span-2 { grid-column: 1 / -1; width: 1000px; }
+/* Work: one Case Study card per row, full width (Figma 508:186912) */
+#work .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+/* About: two columns of cards, each stacked 24px apart (Figma 508:186919) */
+.grid--about > .grid__col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.grid > .span-2 { grid-column: 1 / -1; }
 .grid--stretch > * { align-self: stretch; }
 
 /* ==========================================================================
@@ -388,13 +390,20 @@ body::before {
   --btn-text: var(--component-primary-text-inactive);
   --btn-icon: var(--base-icon-inactive);
 }
-.nav-menu .btn--fill:not([aria-current="true"]):hover { --btn-bg: var(--component-primary-background-default); --btn-tint: var(--component-primary-overlay-hover); --btn-text: var(--component-primary-text-default); }
+/* Hover only where there's a mouse: on a phone the last tapped item would otherwise keep its hover look after
+   scrolling moves the selection on to another section */
+@media (hover: hover) {
+  .nav-menu .btn--fill:not([aria-current="true"]):hover { --btn-bg: var(--component-primary-background-default); --btn-tint: var(--component-primary-overlay-hover); --btn-text: var(--component-primary-text-default); }
+  .nav-menu .btn--work:not([aria-current="true"]):hover { --btn-text: var(--component-primary-text-hover); --btn-icon: var(--component-primary-icon-work); }
+  .nav-menu .btn--ai:not([aria-current="true"]):hover { --btn-icon: var(--component-primary-icon-ai-builds); }
+  .nav-menu .btn--about:not([aria-current="true"]):hover { --btn-icon: var(--component-primary-icon-about); }
+}
+@media (hover: none) {
+  .nav-menu .btn--fill:not([aria-current="true"]):hover, .cs-nav .btn:not([aria-current="true"]):hover { --btn-tint: transparent; }
+}
 .nav-menu .btn--fill:not([aria-current="true"]):active { --btn-bg: var(--component-primary-background-default); --btn-tint: var(--component-primary-overlay-pressed); --btn-text: var(--component-primary-text-default); }
-.nav-menu .btn--work:not([aria-current="true"]):hover { --btn-text: var(--component-primary-text-hover); --btn-icon: var(--component-primary-icon-work); }
 .nav-menu .btn--work:not([aria-current="true"]):active { --btn-text: var(--component-primary-text-pressed); --btn-icon: var(--component-primary-icon-work); }
-.nav-menu .btn--ai:not([aria-current="true"]):hover,
 .nav-menu .btn--ai:not([aria-current="true"]):active { --btn-icon: var(--component-primary-icon-ai-builds); }
-.nav-menu .btn--about:not([aria-current="true"]):hover,
 .nav-menu .btn--about:not([aria-current="true"]):active { --btn-icon: var(--component-primary-icon-about); }
 .nav-menu .btn[aria-current="true"] {
   cursor: default;
@@ -548,32 +557,38 @@ body::before {
 
 /* Case Study Card */
 .case-card { padding: 24px; gap: 24px; }
-.case-card__meta { display: flex; align-items: center; justify-content: space-between; width: 100%; white-space: nowrap; }
-.meta { display: flex; flex-direction: column; gap: 4px; }
-.meta dt { color: var(--base-text-overline); }
-.meta dd { margin: 0; color: var(--base-text-default); }
+.case-card .card__title { margin: 0; }
+/* Tags: year · status · client (Figma Tag: Rose / Amber / Teal) */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tag { display: block; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+.tag--rose { background: var(--rose-100); color: var(--rose-800, #8f223b); }
+.tag--amber { background: var(--amber-100); color: var(--amber-800); }
+.tag--teal { background: var(--teal-100); color: var(--teal-800); }
 .case-card__img {
   box-shadow: 0 0 0 1px rgba(12, 11, 9, 0.08);   /* subtle 1px border */
   width: 100%;
-  aspect-ratio: 423.998 / 238.499;
-  border-radius: var(--radius-md);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
   object-fit: cover;
   background: var(--placeholder);
 }
 
-/* AI Build Card */
-.ai-card__img { width: 100%; aspect-ratio: 423.998 / 238.499; object-fit: cover; background: var(--placeholder); }
-.ai-card__body { display: flex; flex-direction: column; gap: 24px; padding: 24px; width: 100%; }
+/* AI Build Card (Figma 508:186917): 24px padding, the picture rounded inside it */
+.ai-card { padding: 24px; gap: 24px; }
+.ai-card__img { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); object-fit: cover; background: var(--placeholder); }
+.ai-card__body { display: flex; flex-direction: column; gap: 24px; padding: 0; width: 100%; }
+.ai-card .card__head { gap: 8px; }
 
 /* About Card */
-/* Photo fills the card's width; the area's height comes from the row, so cover crops top/bottom evenly */
-.about-card__img { display: block; flex: 1 0 0; min-height: 1px; width: 100%; height: 0; object-fit: cover; object-position: center; background: var(--placeholder); }
-.about-card__body { padding: 24px; width: 100%; }
+/* 4:3 photo over the text (Figma 515:44640) */
+.about-card__img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center; background: var(--placeholder); }
+.about-card__body { padding: 16px; width: 100%; }
+.about-card .card__head { gap: 8px; }
 .about-card__text p + p { margin-top: 12px; }
 
 /* Social Media Card */
 .social-card { align-items: center; }
-.social-card__body { display: flex; flex-direction: column; gap: 8px; padding: 8px 24px 24px; width: 100%; }
+.social-card__body { display: flex; flex-direction: column; gap: 8px; padding: 4px 16px 16px; width: 100%; }
 /* Dots sit inside the media (Figma 296:9508), centred at the bottom, above the video track; white like the viewer */
 .social-card .dots {
   position: absolute;
@@ -594,8 +609,8 @@ body::before {
    ========================================================================== */
 .carousel { position: relative; width: 100%; }
 .carousel__viewport { position: relative; width: 100%; overflow: hidden; }
-.carousel--portrait .carousel__viewport { aspect-ratio: 344.427 / 459.236; }
-.carousel--landscape .carousel__viewport { aspect-ratio: 488 / 366; }
+.carousel--portrait .carousel__viewport { aspect-ratio: 491 / 652; }   /* 3:4 */
+.carousel--landscape .carousel__viewport { aspect-ratio: 491 / 368; }   /* 4:3 */
 .carousel__track { display: flex; height: 100%; transition: transform 360ms var(--ease); }
 .carousel__track > img, .carousel__track > .carousel__slide, .carousel__slide > video {
   display: block;
@@ -869,7 +884,7 @@ body::before {
   align-items: flex-end;
   justify-content: space-between;
   width: 100%;          /* fills the screen; content keeps the 80px Figma inset */
-  margin: 41px 0 0;     /* Figma: footer y=4375, last card ends y=4334 */
+  margin: 41px 0 0;     /* Figma: footer y=5370, last card ends y=5215 (the canvas runs on to 5329) */
   padding: 40px 80px;
   background: linear-gradient(180deg, var(--base-background-page-0) 0%, var(--base-background-page-80) 38.462%);
   position: relative;
@@ -904,7 +919,6 @@ body::before {
   .grid, .grid--about, .grid > .span-2 { width: 100%; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .about-card__img { flex: none; height: auto; aspect-ratio: 1; }  /* single column: no row to stretch to */
-  .case-card__meta { flex-wrap: wrap; gap: 16px 24px; justify-content: flex-start; }
   .footer { width: auto; margin-top: 48px; padding: 40px 16px; flex-wrap: wrap; gap: 24px; }
 }
 
@@ -1310,7 +1324,6 @@ body::before {
   }
   .htrack__row > .card.is-shrunk { scale: none; }
   .htrack .case-card { padding: 16px; gap: 16px; }
-  .htrack .case-card__meta { flex-wrap: nowrap; justify-content: space-between; gap: 8px; }  /* Figma: four columns across 310px */
   .htrack .ai-card .ai-card__body { padding: 16px; gap: 16px; }
   .htrack .about-card__img { flex: none; height: auto; aspect-ratio: 1; }
   .htrack .about-card { display: flex; flex-direction: column; }
@@ -1381,7 +1394,7 @@ body::before {
 
   /* Modal becomes the phone viewer / sheet */
   /* Media above the sheet is a 16:9 landscape box; the sheet fills the rest of the height */
-  .comments-modal.is-m { display: block; padding: 0; --sheet-top: calc(100vw * 9 / 16); }
+  .comments-modal.is-m { display: block; padding: 0; --sheet-top: calc(100vw * 9 / 16); }   /* script.js fitSheet() sets it per media */
   .comments-modal.is-m.is-viewer { background: var(--base-background-content-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .comments-modal.is-m .comments-modal__inner { display: block; transform: none; transition: none; }
   .comments-modal.is-m .comments-modal__card { display: none; }
@@ -1405,7 +1418,9 @@ body::before {
   /* Case study: picture above the sheet on content-bg (same layout as a video's comments) */
   .comments-modal.is-m.has-stage { background: var(--base-background-content-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .mviewer--still { overflow: hidden; }
-  .mviewer--still > img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; border-radius: 0; transform: translateX(-50%); }
+  /* The picture or video keeps its shape and fills the stage, square corners */
+  .mviewer--still > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; border-radius: 0; box-shadow: none; transform: none; }
+  .mviewer :is(img, video, .carousel__viewport) { border-radius: 0; }
   .comments-modal.is-m .comments__head { padding: 8px 8px 8px 24px; }
   /* Collapsed composer: just your picture and the field */
   .comments-modal.is-m:not(.is-typing) :is(.comments__shuffle, .comments__name, .comments__actions, .comments__error, .comments__replying) { display: none; }
@@ -1413,12 +1428,8 @@ body::before {
   .comments-modal.is-m:not(.is-typing) .comments__input { height: 32px !important; overflow: hidden; }
   /* Typing: only the comment box, above the keyboard */
   .comments-modal.is-m.is-typing .comments { top: var(--sheet-top, 280px); bottom: var(--kb, 0px); transform: none; transition: none; }
-  .comments-modal.is-m.is-typing .comments__form { flex: 1 1 auto; min-height: 0; align-items: stretch; }
-  .comments-modal.is-m.is-typing .comments__field { min-height: 0; }
-  .comments-modal.is-m.is-typing .comments__input { flex: 1 1 auto; height: auto !important; max-height: none; }
-  .comments-modal.is-m.is-typing :is(.comments__head, .comments__list) { display: none; }
   .comments-modal.is-m.is-typing .comments__actions [data-cancel] { display: inline-flex; } /* Cancel is always there while typing */
-  .comments-modal.is-m.is-typing .comments__form { border-top: 0; padding: 16px; }
+  .comments-modal.is-m.is-typing .comments__form { padding: 16px; }
 
   /* Viewer stage: media fills the width, centred on content-bg; shrinks above the sheet */
   .mviewer {
@@ -1567,7 +1578,6 @@ body::before {
   .page .t-strong-sm { font-size: calc(14px / var(--z, 1)); }
   /* Larger type needs room: the graph's stats stack, and case study details wrap */
   .elevation__stats { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .case-card__meta { flex-wrap: wrap; gap: 16px 32px; justify-content: flex-start; }
   .stat .icon { width: calc(16px / var(--z, 1)); height: calc(16px / var(--z, 1)); }
   /* Icon-only controls keep their real size on screen (the scaled layout would make them too small to tap) */
   .page :is(.carousel__arrow, .vplay, .vplayer, .dots, .socials-bar .icon-btn) { zoom: calc(1 / var(--z, 1)); }
@@ -1587,16 +1597,9 @@ body::before {
   .grid--stretch > *, .grid--about > :nth-child(-n+2) { align-self: start; }
   .footer__brand { width: auto; white-space: nowrap; }
   .grid { gap: calc(24px + 8px / var(--z, 1)); } /* 8px more between cards on screen */
-  .about-card__body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-  .about-card__body .card__title { flex: none; }
-  .about-card__text {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
+  /* About hugs its text (no fixed height, no scroll box) */
+  .about-card { height: auto !important; }
+  .about-card__body, .about-card__text { flex: none; overflow: visible; }
 }
 @media (min-width: 700px) and (max-width: 768px) {
   .grid, .grid--about { grid-template-columns: minmax(0, 1fr); width: 1000px; }
@@ -1646,7 +1649,9 @@ body::before {
 }
 .cs-nav .btn span { white-space: nowrap; }
 .cs-nav .btn--wrap span { white-space: normal; }   /* "Iterations & Insights" wraps onto two lines, like Figma */
-.cs-nav .btn:hover { --btn-bg: var(--component-primary-background-default); --btn-tint: var(--component-primary-overlay-hover); --btn-text: var(--component-primary-text-default); }
+@media (hover: hover) {
+  .cs-nav .btn:hover { --btn-bg: var(--component-primary-background-default); --btn-tint: var(--component-primary-overlay-hover); --btn-text: var(--component-primary-text-default); }
+}
 .cs-nav .btn:active { --btn-bg: var(--component-primary-background-default); --btn-tint: var(--component-primary-overlay-pressed); --btn-text: var(--component-primary-text-default); }
 .cs-nav .btn[aria-current="true"] { --btn-bg: var(--component-primary-background-default); --btn-text: var(--component-primary-text-default); }
 .cs-nav .btn[aria-current="true"] .icon { visibility: visible; }
@@ -1738,6 +1743,24 @@ body::before {
   .media-fs { opacity: 0; transition: opacity var(--dur) var(--ease), background-color var(--dur) var(--ease); }
   :is(.carousel__viewport, .media-still):hover .media-fs, .media-fs:focus-visible { opacity: 1; }
 }
+/* Phones and tablets: full screen inside the page (script.js), so the phone's back button stays on screen. The
+   media fills the width of the screen at its own aspect ratio, centred on black; two fingers zoom it. */
+html.has-fs { overflow: hidden; }
+:is(.carousel__viewport, .media-still).is-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  width: 100vw;
+  height: 100dvh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+  touch-action: none;
+}
+:is(.carousel__viewport, .media-still).is-fs :is(img, video) { object-fit: contain; background: #000; will-change: transform; }
+:is(.carousel__viewport, .media-still).is-fs .media-fs { opacity: 1; top: max(16px, env(safe-area-inset-top)); right: 16px; bottom: auto; }
+:is(.carousel__viewport, .media-still).is-fs .carousel__arrow { opacity: 1; }
 /* In full screen: the whole picture or video, letterboxed on black */
 :is(.carousel__viewport, .media-still):is(:fullscreen, :-webkit-full-screen) {
   width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; background: #000;
@@ -1779,15 +1802,10 @@ body::before {
   .cs-more .socials-bar { height: auto; min-height: 48px; }
 }
 @media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) {
-  .cs-more .case-card__meta { flex-wrap: nowrap; justify-content: space-between; gap: 16px; }
 }
 /* Phones: 16px padding and gaps, smaller details in one row when they fit, else two per row (script.js) */
 @media (max-width: 699px) {
   .cs-more .case-card { padding: 16px; gap: 16px; }
-  .cs-more .case-card__meta { flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
-  .cs-more .case-card__meta .t-sm { font-size: 12px; line-height: normal; }
-  .cs-more .case-card__meta .t-strong-md { font-size: 14px; line-height: normal; }
-  .cs-more .case-card__meta.is-wrapped { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; }
 }
 
 /* ---- Tablet + phone text: Mobile text styles (H1 32 · H2 24 · H3 20 · Large 18) ---- */
@@ -1900,8 +1918,8 @@ html.is-loading { overflow: hidden; scrollbar-gutter: stable; }   /* keep the sc
   left: 24px;
   z-index: 60;
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   color: var(--green-400);
   border-radius: var(--radius-sm);
 }
@@ -1934,7 +1952,7 @@ html.is-loading { overflow: hidden; scrollbar-gutter: stable; }   /* keep the sc
     justify-self: start;
     width: 234px;                                                      /* a fixed width, so the shift below moves it */
     gap: calc(24px / var(--z, 1));                                     /* 24px apart on screen at every size */
-    --sidebar-top: 88px;                                               /* 24 + logo 40 + 24, on screen */
+    --sidebar-top: 80px;                                               /* 24 + logo 32 + 24, on screen */
     top: calc(var(--sidebar-top) / var(--z, 1));
     /* Figma Start (394:562314): the Nav Menu and Elevation Graph start at the top of the page, already in the
        place they stick to, instead of beside the first card (--layout-top: the layout's top, from script.js) */
@@ -1963,10 +1981,12 @@ html.is-loading { overflow: hidden; scrollbar-gutter: stable; }   /* keep the sc
 .cs-page { container-type: inline-size; }
 .cs-aside { gap: 24px; }
 .cs-aside .site-logo { position: static; }
+/* Figma 508:185544: an 864px column, 192px in from the left column on a 1440px screen (centred in the space
+   right of the left column) */
 .cs-main {
-  width: min(1000px, calc(100% - 64px));
+  width: min(864px, calc(100% - 48px));
   max-width: none;
-  margin-left: max(24px, calc(50cqw - 692px));   /* 50% of the screen − 500 − the 192px left column */
+  margin: 0 auto;
   padding: 100px 0 56px;
 }
 .comments.comments--inline { max-height: 350px; }
@@ -1997,9 +2017,6 @@ html.is-loading { overflow: hidden; scrollbar-gutter: stable; }   /* keep the sc
     pointer-events: none;
   }
   /* Case Study card details: smaller than the card's body text, so the title and description lead */
-  .htrack .case-card__meta .t-sm { font-size: 12px; line-height: normal; }
-  .htrack .case-card__meta .t-strong-md { font-size: 14px; line-height: normal; }
-  .htrack .case-card__meta.is-wrapped { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; }
 }
 
 /* ==========================================================================
@@ -2024,7 +2041,6 @@ html.is-loading { overflow: hidden; scrollbar-gutter: stable; }   /* keep the sc
 @media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) {
   .site-logo { width: 34px; height: 34px; }
   .sidebar { --sidebar-top: 82px; }
-  .content .case-card__meta { flex-wrap: nowrap; justify-content: space-between; gap: 16px; }
 }
 
 /* ==========================================================================
@@ -2168,3 +2184,101 @@ html.is-locked .cs-page { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .gate, .gate__panel { transition: none; }
 }
+
+
+/* ==========================================================================
+   Case study pages on phones: the logo is as tall as the menu icon (24px), and the round play / pause
+   buttons are half size (53px; pause icon 38.5px)
+   ========================================================================== */
+@media (max-width: 699px) {
+  .cs-aside .site-logo { width: 24px; height: 24px; }
+  .cs-page .vplay { width: 53px; height: 53px; }
+  .cs-page .vplay[aria-label="Pause"] .icon { width: 38.5px; height: 38.5px; }
+}
+/* In-page full screen sits over everything: lift its carousel above the sticky top bar, and hide the bar */
+html.has-fs .cs-aside { visibility: hidden; }
+html.has-fs .carousel:has(.is-fs), html.has-fs .image-carousel:has(.is-fs) { z-index: 9500; }
+:is(.carousel__viewport, .media-still).is-fs .media-fs { top: max(16px, env(safe-area-inset-top)) !important; bottom: auto !important; }
+
+/* Desktop / phone copy (AI Build cards) */
+.for-phone { display: none; }
+@media (max-width: 699px) {
+  .for-phone { display: inline; }
+  .for-desktop { display: none; }
+}
+
+/* ==========================================================================
+   Phone home, 2026-12 redesign (Figma "Mobile" 515:44742: 375 × 800 · 508:184449 and 375 × 667 · 505:183088)
+   ========================================================================== */
+@media (max-width: 699px) {
+  /* Header: Nav Menu, Elevation Graph and stats on a white bar with a soft shadow (Nav and elevation graph) */
+  .sidebar { border-radius: 0; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+  .nav-menu { padding: 6px; }
+  .nav-menu .btn { height: 40px; }
+  .elevation { padding: 6px 6px 4px; gap: 12px; }
+  .elevation__chart { width: calc(100% - 5px); margin: 0 auto; }
+  .elevation__stats { padding: 0 8px; }
+  .mhandle { height: 8px; }
+  .mhandle::before { width: 32px; height: 4px; top: 0; border-radius: 2px; background: var(--base-border-divider-light); }
+
+  /* Hero: at the bottom of the first screen, 24px sides; 32px headline, 14px Currently / Previously */
+  .hpanel--hero .hero {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 24px 68px;   /* the swipe hint sits in the last 12 + 32 + 24 */
+    gap: 24px;
+  }
+  .hpanel--hero .hero .t-display { font-size: 32px; line-height: normal; }
+  .hpanel--hero .hero__cols { max-width: none; gap: 24px; }
+  .hpanel--hero .hero__col { gap: 8px; }
+  .hpanel--hero .hero__col p:not(.hero__overline) { font-size: 14px; line-height: normal; }
+  .hswipe { bottom: 24px; }
+
+  /* Cards: 12px off the bottom; the cards either side still peek in */
+  .htrack__row > .card { margin: 0 8px 12px; }
+  /* Case Study card: title + tags, picture, then likes / comments (16 · 16 · 6 · 16) */
+  .htrack .case-card { padding: 16px 16px 6px; gap: 4px; }
+  .htrack .case-card > .tags { margin-top: 4px; }   /* title → tags 8 */
+  .htrack .case-card > .case-card__img { margin-top: 12px; }   /* tags → picture 16 */
+  .htrack .card__title { font-size: 20px; }
+  /* AI Build card: picture, title + text, likes / comments */
+  .htrack .ai-card { padding: 16px 16px 6px; gap: 12px; }
+  .htrack .ai-card .ai-card__body { padding: 0; gap: 4px; }
+  .htrack .ai-card .card__head { gap: 4px; }
+  .htrack .ai-card .socials-bar { margin-top: 0; }
+  /* About: 4:3 photo, then the text (scrolls inside the card) */
+  .htrack .about-card__img { aspect-ratio: 4 / 3; }
+  .htrack .about-card__body { padding: 16px 16px 0; gap: 8px; }
+  /* Social cards: 4:3 media; portrait videos and pictures fill its height (letterboxed on content-bg) */
+  .htrack .carousel--portrait .carousel__viewport,
+  .htrack .carousel--landscape .carousel__viewport { aspect-ratio: 4 / 3; }
+  .htrack .carousel--portrait .carousel__track > img,
+  .htrack .carousel--portrait .carousel__slide > video,
+  .htrack .carousel--portrait .carousel__slide.poster-tall:not(.is-started) > video { object-fit: contain; background: var(--base-background-content-bg); }
+  .htrack .social-card__body { padding: 4px 16px 16px; gap: 8px; }
+
+  /* End screen: name 26 / note 16 / two buttons 12px apart, under the route's end (script.js sets top) */
+  .hend__name { font-size: 26px; }
+  .hend__note { margin-top: 4px; font-size: 16px; }
+  .hend__actions { gap: 12px; margin-top: 16px; }
+}
+
+/* Phones, 2026-12-03: in the last two social cards, pictures and a video's thumbnail fill the frame's width
+   (cropped); once a video starts playing it fills the frame's height instead (whole video, letterboxed).
+   On screens 800px or taller the About photo and those two cards are square (Figma 508:184449). */
+@media (max-width: 699px) {
+  .htrack .carousel--portrait .carousel__track > img,
+  .htrack .carousel--portrait .carousel__slide:not(.is-started) > video,
+  .htrack .carousel--portrait .carousel__slide.poster-tall:not(.is-started) > video { object-fit: cover; background: var(--base-background-content-bg); }
+  .htrack .carousel--portrait .carousel__slide.is-started > video { object-fit: contain; background: var(--base-background-content-bg); }
+}
+@media (max-width: 699px) and (min-height: 800px) {
+  .htrack .about-card__img { aspect-ratio: 1; }
+  .htrack .carousel--portrait .carousel__viewport { aspect-ratio: 1; }
+}
+
+/* Hobbies (the last social card): its photos fit inside the frame, whole, on content-bg — never cropped */
+.social-card[data-fit-images] .carousel__track > img,
+.htrack .social-card[data-fit-images] .carousel--portrait .carousel__track > img { object-fit: contain; background: var(--base-background-content-bg); }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redesigning batch flows · Robyn Dang</title>
+  <title>Batch generation · Robyn Dang</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="Case study: redesigning batch flows for a new workspace, leading to increased generation activity.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,8 +25,8 @@
          and About; a divider; then the section tabs. -->
     <aside class="cs-aside" data-cs-menu>
       <div class="cs-bar">
-        <a class="site-logo" href="./" aria-label="Robyn Dang, home"><svg aria-hidden="true"><use href="#i-logo"/></svg></a>
-        <a class="btn cs-back t-button" href="./">
+        <a class="site-logo" href="index.html" aria-label="Robyn Dang, home"><svg aria-hidden="true"><use href="#i-logo"/></svg></a>
+        <a class="btn cs-back t-button" href="index.html">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to home
         </a>
         <button class="cs-menu__btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cs-menu-panel" data-cs-menu-btn>
@@ -35,14 +35,14 @@
         </button>
       </div>
       <nav class="cs-menu__panel" id="cs-menu-panel" aria-label="Home page sections" hidden>
-        <a class="cs-menu__link t-button" href="./#work">Work</a>
+        <a class="cs-menu__link t-button" href="index.html#work">Work</a>
         <ul class="cs-menu__sub" aria-label="Case studies">
-          <li><a class="cs-menu__sublink t-sm" href="case-study-1.html" aria-current="page">Redesigning batch flows for a new workspace</a></li>
-          <li><a class="cs-menu__sublink t-sm" href="case-study-2.html">Redesigning video generation for a new workspace</a></li>
-          <li><a class="cs-menu__sublink t-sm" href="case-study-3.html">Redesigning a no-lose sports betting app</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-1.html" aria-current="page">Increasing batch generation activity for a new workspace</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-2.html">Increasing video generation activity for a new workspace</a></li>
+          <li><a class="cs-menu__sublink t-sm" href="case-study-3.html">Increasing deposits and retention for a no-lose sports betting app</a></li>
         </ul>
-        <a class="cs-menu__link t-button" href="./#ai-builds">AI Builds</a>
-        <a class="cs-menu__link t-button" href="./#about">About</a>
+        <a class="cs-menu__link t-button" href="index.html#ai-builds">AI Builds</a>
+        <a class="cs-menu__link t-button" href="index.html#about">About</a>
       </nav>
       <hr class="cs-aside__divider">
       <nav class="cs-nav" data-cs-nav aria-label="Case study sections">
@@ -50,7 +50,6 @@
         <a class="btn t-button" href="#my-role"><span>My Role</span></a>
         <a class="btn t-button" href="#outcome"><span>Outcome</span></a>
         <a class="btn t-button" href="#constraints"><span>Constraints</span></a>
-        <a class="btn btn--wrap t-button" href="#iterations"><span>Iterations &amp; Insights</span></a>
         <a class="btn t-button" href="#solution"><span>The Solution</span></a>
         <a class="btn t-button" href="#reflection"><span>Reflection</span></a>
       </nav>
@@ -58,7 +57,7 @@
 
     <main class="cs-main">
       <header class="cs-header">
-        <h1 class="cs-title t-h1">Redesigning batch flows for a new workspace leading to increased generation activity</h1>
+        <h1 class="cs-title t-h1">Increasing batch generation activity for a new workspace</h1>
         <dl class="cs-meta">
           <div class="cs-meta__row">
             <div class="cs-meta__item"><dt class="t-sm">Date</dt><dd class="t-md">2026</dd></div>
@@ -79,8 +78,8 @@
           <h2 class="t-h2" id="overview-h">How might we make batch generation more flexible and intuitive within Boards to increase generations?</h2>
         </div>
         <div class="cs-text t-md">
-          <p>Raspberry AI accelerates retail design workflows for brands such as Alo and Columbia. As Raspberry AI transitioned from Classic&#x27;s page-based tools to Boards&#x27; unified canvas workspace, existing batch-generation workflows needed to be rethought for a different environment.</p>
-          <p>Classic&#x27;s workflows were familiar to longtime users but had limitations in how users organized garments, configured combinations and managed generations. The challenge was to address these usability gaps while preserving familiar mental models and making the most of Boards&#x27; canvas-based experience.</p>
+          <p>Raspberry AI accelerates retail design workflows for brands such as Alo and Columbia. As they transitioned from Classic&#x27;s page-based tools to Boards&#x27; unified canvas workspace, existing batch-generation workflows needed to be rethought for a different environment.</p>
+          <p>Classic&#x27;s workflows had limitations in how users organized garments, configured combinations and managed generations. The challenge was to address these usability gaps while preserving familiarity and making the most of Boards&#x27; canvas-based experience.</p>
         </div>
       </section>
 
@@ -90,14 +89,13 @@
       <section class="cs-section" id="my-role" aria-labelledby="my-role-h">
         <div class="cs-heading">
           <p class="cs-overline t-sm">My Role</p>
-          <h2 class="t-h2" id="my-role-h">I owned the end-to-end product design of two batch flows</h2>
+          <h2 class="t-h2" id="my-role-h">I owned the end-to-end product design of three batch flows</h2>
         </div>
-        <p class="cs-text t-md">I made key decisions about how On-Body and Apply functioned and designed and prototyped them in Figma for clear engineer hand-off.</p>
         <figure class="image-carousel" data-cs-media="carousel" data-video="controls" data-alt="On-Body and Apply prototypes"
                 data-items="batch/my-role-1.mp4 batch/my-role-2.mp4 batch/my-role-3.mp4">
-                <figcaption class="image-carousel__caption t-sm" data-cap="0">Batch On-Body</figcaption>
-                <figcaption class="image-carousel__caption t-sm" data-cap="1">Apply Print or Fabric</figcaption>
-                <figcaption class="image-carousel__caption t-sm" data-cap="2">Apply Graphic</figcaption>
+                <figcaption class="image-carousel__caption t-sm" data-cap="0">Batch On-Body: Generate garments and accessories onto models.</figcaption>
+                <figcaption class="image-carousel__caption t-sm" data-cap="1">Apply Print or Fabric: Generate prints or fabrics onto garments. </figcaption>
+                <figcaption class="image-carousel__caption t-sm" data-cap="2">Apply Graphic: Generate graphics onto garments. </figcaption>
         </figure>
       </section>
 
@@ -131,24 +129,8 @@
         <div class="cs-grid cs-grid--3">
           <div class="cs-point"><h3 class="t-lg">Familiarity</h3><p class="t-md">Improve pain points without completely reinventing workflows longtime users already understood.</p></div>
           <div class="cs-point"><h3 class="t-lg">Consistency</h3><p class="t-md">Fit the redesigned flows into Boards&#x27; established pattern of inputs &gt; node &gt; outputs</p></div>
-          <div class="cs-point"><h3 class="t-lg">Advocacy and Feasibility</h3><p class="t-md">Build stakeholder confidence in Boards by demonstrating its UX advantages while reusing existing components and keeping engineering effort manageable within the three-week timeline.</p></div>
+          <div class="cs-point"><h3 class="t-lg">Advocacy and Feasibility</h3><p class="t-md">Build stakeholder confidence in Boards by demonstrating its UX advantages while keeping engineering effort manageable.</p></div>
         </div>
-      </section>
-
-      <hr class="cs-divider">
-
-      <!-- Iterations & Insights -->
-      <section class="cs-section" id="iterations" aria-labelledby="iterations-h">
-        <div class="cs-heading">
-          <p class="cs-overline t-sm">Iterations &amp; Insights</p>
-          <h2 class="t-h2" id="iterations-h">The evolution of On-Body</h2>
-        </div>
-        <figure class="image-carousel" data-cs-media="carousel" data-alt="The evolution of On-Body"
-                data-items="batch/the-evolution-of-on-body-v1.jpg batch/the-evolution-of-on-body-v2.jpg batch/the-evolution-of-on-body-v3.jpg">
-          <figcaption class="image-carousel__caption t-sm" data-cap="0">V1: ✅ Let AI organize model and garment images into groups. ⛔ Similar layout to Classic, but model cards could quickly clutter the canvas.</figcaption>
-          <figcaption class="image-carousel__caption t-sm" data-cap="1">V2: ✅ Containing model cards in popover solves clutter problem and allows tabbing between generation type (single garment or outfit) for all cards. ⛔ Awkward nested-scrolling experience: scrolling through outfits inside a popover that is already on a scrollable canvas.</figcaption>
-          <figcaption class="image-carousel__caption t-sm" data-cap="2">V3: ✅ Customer Support insight: fashion retailers want to create imagery that keeps a collection visually cohesive while showing it across different models and contexts. So rather than grouping by model, it makes more sense to group by combination. ⛔ Pushed back on keeping model images and vertical display of outfits in popover to reduce awkward scroll interactions and redundant information.</figcaption>
-        </figure>
       </section>
 
       <hr class="cs-divider">
@@ -161,11 +143,11 @@
         </div>
         <div class="cs-grid cs-grid--2 cs-grid--media">
           <figure class="image-carousel" data-cs-media="carousel" data-items="batch/organize-around-the-collection-1.jpg batch/organize-around-the-collection-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Organize around the collection</h3><p class="t-md">Group by combinations rather than model to match users’ mental model of keeping a collection visually cohesive while showing it across different models and contexts.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Moving items into individual model cards was time-consuming and didn&#x27;t align with how users thought about grouping.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/establish-reusable-pattern-for-batch-flows-1.mp4 batch/establish-reusable-pattern-for-batch-flows-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Establish reusable pattern for batch flows</h3><p class="t-md">Keep uploaded images in the node as a library of inputs, and use the popup to create and configure combinations. This avoids a long scroll within the node and avoids board clutter.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Non-batch tools used the node for both inputs and configuration. On-Body needed a different structure to support the added complexity of batch.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/make-model-assignments-easier-to-track-1.jpg batch/make-model-assignments-easier-to-track-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Make model assignments easier to track</h3><p class="t-md">Model tags show which models are assigned to each combination. Users can also deselect models directly in the Edit Combinations popup.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">It was difficult to scan which garments had been assigned to which models.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/apply-prompts-at-any-level-1.jpg batch/apply-prompts-at-any-level-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Apply prompts at any level</h3><p class="t-md">Write a prompt for an individual combination or apply one prompt across all combinations.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Applying the same prompt to multiple combinations meant manually copying and pasting it.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/establish-reusable-pattern-for-batch-flows-1.mp4 batch/establish-reusable-pattern-for-batch-flows-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Establish reusable pattern for batch flows</h3><p class="t-md">Keep uploaded images in the node as a library of inputs, and use the popup to create and configure combinations avoiding a long scroll within the node and board clutter.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Non-batch tools used the node for both inputs and configuration. On-Body needed a different structure to support the added complexity of batch.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/make-model-assignments-easier-to-track-1.jpg batch/make-model-assignments-easier-to-track-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Make model assignments easier to track</h3><p class="t-md">Selectable tags show which models are assigned to each combination.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">It was difficult to scan which garments had been assigned to which models.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/apply-prompts-at-any-level-1.jpg batch/apply-prompts-at-any-level-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Apply prompts at any level</h3><p class="t-md">Write a prompt for an individual combination or apply one prompt across all combinations.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Applying the same prompt to multiple combinations meant manually copying and pasting.</p></figcaption></figure>
           <figure class="image-carousel" data-cs-media="carousel" data-items="batch/get-to-generation-faster-1.jpg batch/get-to-generation-faster-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Get to generation faster</h3><p class="t-md">As the more popular use-case, single-garment generation is the default when no combinations are created.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Users had to create combinations before generating, adding setup steps even when they only wanted to generate single garments.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/make-generation-costs-easier-to-scan-1.jpg batch/make-generation-costs-easier-to-scan-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Make generation costs easier to scan</h3><p class="t-md">Replace explanatory copy with compact chips with tooltips on hover. Once familiar, users can quickly scan the information without repeatedly reading descriptions. This was implemented for all Boards tools.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Explanatory copy took up space and was difficult to scan.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/make-generation-costs-easier-to-scan-1.jpg batch/make-generation-costs-easier-to-scan-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Make generation costs easier to scan</h3><p class="t-md">Replace explanatory copy with compact chips with tooltips. This was implemented for all Boards tools.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Explanatory copy took up space and was difficult to scan.</p></figcaption></figure>
         </div>
       </section>
 
@@ -177,9 +159,9 @@
         <p class="cs-text t-md">The decisions I worked through on On-Body gave me a foundation for Apply. With the structure of keeping inputs in the node, while using a popover for configuration, I could focus on usability gaps from Classic Apply.</p>
         <div class="cs-grid cs-grid--2 cs-grid--media">
           <figure class="image-carousel" data-cs-media="carousel" data-items="batch/give-users-more-control-over-placement-1.mp4 batch/give-users-more-control-over-placement-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Give users more control over placement</h3><p class="t-md">Use smart masking to let users customize exactly where a print is applied.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Users couldn&#x27;t customize where a print was applied.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/bring-related-actions-together-and-allow-them-to-undo-1.jpg batch/bring-related-actions-together-and-allow-them-to-undo-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Bring related actions together and allow them to undo</h3><p class="t-md">Group Copy, Paste, and Select All above the print selections. Use icon buttons for Copy and Paste to keep the controls compact. Add a reset button so users can quickly restore a print&#x27;s original settings.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Actions related to print selections were scattered away from the selections themselves. Users had to manually drag adjustment sliders back to their original positions to reset.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="single" data-items="batch/make-better-use-of-the-canvas-1.mp4"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Make better use of the canvas</h3><p class="t-md">Let users resize the input and adjustment areas with draggable handles, so they can control how much space each takes up.</p></figcaption></figure>
-          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/make-previews-easier-to-recognize-1.jpg batch/make-previews-easier-to-recognize-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Make previews easier to recognize</h3><p class="t-md">Use the print itself as the thumbnail, making it easier to identify each uploaded design at a glance.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Thumbnails showed the print applied to a garment, making the actual print harder to see.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/bring-related-actions-together-and-allow-them-to-undo-1.jpg batch/bring-related-actions-together-and-allow-them-to-undo-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Bring related actions together and allow them to undo</h3><p class="t-md">Group actions above the print selections. Use icon buttons to keep controls compact and add a reset button so users can quickly restore a print&#x27;s original settings.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Actions related to print selections were scattered and users had to manually drag adjustment sliders back to reset.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="single" data-items="batch/make-better-use-of-the-canvas-1.mp4"><figcaption class="image-carousel__text"><h3 class="t-strong-md">Make better use of the board</h3><p class="t-md">Let users resize the input and adjustment areas with draggable handles.</p></figcaption></figure>
+          <figure class="image-carousel" data-cs-media="carousel" data-items="batch/make-previews-easier-to-recognize-1.jpg batch/make-previews-easier-to-recognize-2.jpg"><figcaption class="image-carousel__text" data-cap="0"><h3 class="t-strong-md">Make previews easier to recognize</h3><p class="t-md">Use the print itself as the thumbnail.</p></figcaption><figcaption class="image-carousel__text" data-cap="1"><h3 class="t-strong-md">Before</h3><p class="t-md">Thumbnails showed the print applied to a garment so prints were harder to see.</p></figcaption></figure>
         </div>
       </section>
 
@@ -201,9 +183,7 @@
           <h2 class="t-h2" id="reflection-h">Knowing when to listen, and when to push back</h2>
         </div>
         <div class="cs-text t-md">
-          <p>I valued Customer Support&#x27;s firsthand insights into users&#x27; workflows and mental models, especially when rethinking how garments were organized into combinations in On-Body.</p>
-          <p>However, I also learned when to push back. Some suggestions, like lengthy credit explanations and vertically formatted outfits, reflected stakeholder preferences more than UX best practices. I had to advocate for simpler, more intuitive solutions that better served users.</p>
-          <p>Ultimately, good collaboration meant listening to their expertise while trusting my own design judgment.</p>
+          <p>I valued Customer Support&#x27;s firsthand insights into users&#x27; workflows, especially when rethinking how garments were organized into combinations in On-Body. However, I also learned when to push back. Some suggestions, like lengthy credit explanations and vertically formatted outfits, reflected stakeholder preferences more than UX best practices. Ultimately, good collaboration meant listening to their expertise while trusting my own design judgment.</p>
         </div>
       </section>
 
@@ -221,32 +201,16 @@
         <h2 class="t-h2" id="more-h">See more work</h2>
         <div class="cs-grid cs-grid--2">
           <article class="card card--link case-card" data-card-id="card-2">
-            <a class="card__cover-link" href="case-study-2.html" aria-label="Redesigning video generation for a new workspace, resulting in increased generation activity"></a>
-            <div class="card__head">
-              <h3 class="card__title t-h3">Redesigning video generation for a new workspace</h3>
-              <p class="card__desc t-md">resulting in increased generation activity.</p>
-            </div>
-            <dl class="case-card__meta" style="margin:0">
-              <div class="meta"><dt class="t-sm">Date</dt><dd class="t-strong-md">2026</dd></div>
-              <div class="meta"><dt class="t-sm">Status</dt><dd class="t-strong-md">Shipped &amp; Live</dd></div>
-              <div class="meta"><dt class="t-sm">Platform</dt><dd class="t-strong-md">Web App</dd></div>
-              <div class="meta"><dt class="t-sm">Client</dt><dd class="t-strong-md">Raspberry AI</dd></div>
-            </dl>
+            <a class="card__cover-link" href="case-study-2.html" aria-label="Increasing video generation activity for a new workspace"></a>
+            <h3 class="card__title t-h3">Increasing video generation activity for a new workspace</h3>
+            <ul class="tags" aria-label="Year, status and client"><li class="tag tag--rose t-strong-sm">2026</li><li class="tag tag--amber t-strong-sm">Shipped &amp; Live</li><li class="tag tag--teal t-strong-sm">Raspberry AI</li></ul>
             <video class="case-card__img" src="assets/media/animate/thumbnail.mp4" poster="assets/media/animate/thumbnail-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
             <div class="socials-bar" data-socials></div>
           </article>
           <article class="card card--link case-card" data-card-id="card-3">
-            <a class="card__cover-link" href="case-study-3.html" aria-label="Redesigning a no-lose sports betting app, resulting in increased deposits and retention"></a>
-            <div class="card__head">
-              <h3 class="card__title t-h3">Redesigning a no-lose sports betting app</h3>
-              <p class="card__desc t-md">resulting in increased deposits and retention.</p>
-            </div>
-            <dl class="case-card__meta" style="margin:0">
-              <div class="meta"><dt class="t-sm">Date</dt><dd class="t-strong-md">2025</dd></div>
-              <div class="meta"><dt class="t-sm">Status</dt><dd class="t-strong-md">Shipped</dd></div>
-              <div class="meta"><dt class="t-sm">Platform</dt><dd class="t-strong-md">Mobile</dd></div>
-              <div class="meta"><dt class="t-sm">Client</dt><dd class="t-strong-md">Layup</dd></div>
-            </dl>
+            <a class="card__cover-link" href="case-study-3.html" aria-label="Increasing deposits and retention for a no-lose sports betting app"></a>
+            <h3 class="card__title t-h3">Increasing deposits and retention for a no-lose sports betting app</h3>
+            <ul class="tags" aria-label="Year, status and client"><li class="tag tag--rose t-strong-sm">2025</li><li class="tag tag--amber t-strong-sm">Shipped</li><li class="tag tag--teal t-strong-sm">Layup</li></ul>
             <img class="case-card__img" src="assets/media/layup/thumbnail.jpg" alt="" loading="lazy">
             <div class="socials-bar" data-socials></div>
           </article>
@@ -261,8 +225,8 @@
       <p class="t-sm">Built with Figma &amp; Claude Code</p>
     </div>
     <div class="footer__links">
-      <a class="link-btn t-button" href="#" target="_blank" rel="noopener noreferrer" data-cursor-text="Open profile" data-cursor-icon="arrow-ne">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-      <a class="link-btn t-button" href="mailto:hello@example.com" data-copy-email="hello@example.com" data-cursor-text="Copy email" data-cursor-done="Email copied">Email</a>
+      <a class="link-btn t-button" href="https://www.linkedin.com/in/robyndang/" target="_blank" rel="noopener noreferrer" data-cursor-text="Open profile" data-cursor-icon="arrow-ne">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="link-btn t-button" href="mailto:robyn.l.dang@gmail.com" data-copy-email="robyn.l.dang@gmail.com" data-cursor-text="Copy email" data-cursor-done="Email copied">Email</a>
     </div>
   </footer>
 </div>
