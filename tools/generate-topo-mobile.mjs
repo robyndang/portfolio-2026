@@ -1,7 +1,6 @@
 // Generates assets/img/topo-mobile.svg — the phone's topographic map (Figma 300:3361).
 //
-//   node tools/generate-topo-mobile.mjs          → topo-mobile.svg (screens up to 667px tall)
-//   node tools/generate-topo-mobile.mjs --tall   → topo-mobile-tall.svg (taller screens: their own route)
+//   node tools/generate-topo-mobile.mjs
 //
 // The phone layout runs sideways: one strip 4,125 design px wide (375px screens) with the hero, every card and the end screen,
 // and its own route (script.js M_ROUTE_D). Current Position rides that route under the middle of the screen,
@@ -98,9 +97,8 @@ const xForS = (s) => { for (let i = 0; i < 4; i++) if (s <= S_STATES[i + 1]) ret
 /* ---------------- The phone route, with the graph's elevation at each point ---------------- */
 // Must match script.js initMobile: M_ROUTE_D / M_ROUTE_ORIGIN, and the scroll → route distance pacing
 // (MM.sKeys at 375px wide ÷ MM.ax, in design px: first AI Build card, first About card, last card).
-const TALL = process.argv.includes('--tall');
-const M_D = js.match(TALL ? /const M_ROUTE_D_TALL = '([^']+)'/ : /const M_ROUTE_D_SHORT = '([^']+)'/)[1];
-const M_ORIGIN = { x: TALL ? 179.7004 : 183.7004, y: 0 };
+const M_D = js.match(/const M_ROUTE_D = '([^']+)'/)[1];
+const M_ORIGIN = { x: 179.5392, y: 0 };
 const M_KEYS = [0, 1503.5, 2246.5, 3361.2], M_VALS = [0, S_STATES[2], S_STATES[3], L];
 const sForScroll = (x) => {
   if (x <= M_KEYS[0]) return 0;
@@ -255,7 +253,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${X1 - X0}" height="
 <path fill="${C.water}" stroke="${C.shore}" stroke-width="1.25" d="${toPath(water)}"/>
 </svg>
 `;
-writeFileSync(join(ROOT, TALL ? 'assets/img/topo-mobile-tall.svg' : 'assets/img/topo-mobile.svg'), svg);
+writeFileSync(join(ROOT, 'assets/img/topo-mobile.svg'), svg);
 const along = mroute.filter((_, i) => i % 50 === 0).map(([x, y], k) => Math.round(hAt(x, y) - routeE[k * 50]));
 console.log(`topo-mobile.svg ${(svg.length / 1024).toFixed(0)} KB · ${minor.length + index.length} contours · ${lakes.length} lakes · ${streams.length} streams`);
 console.log('ground − graph elevation along the route (m), every 100 px:', along.join(' '));

@@ -1082,10 +1082,13 @@ body::before {
 
 /* Like button — Figma base/like/* (the generic icon buttons use base/icon/*) */
 .like-btn { color: var(--base-like-inactive); }
-.like-btn:hover, .like-btn.is-hover { color: var(--base-like-hover); }
+.like-btn.is-hover { color: var(--base-like-hover); }
 .like-btn:active, .like-btn.is-pressed { color: var(--base-like-pressed); }
 .like-btn[aria-pressed="true"], .like-btn.is-active { color: var(--base-like-active); }
-.like-btn[aria-pressed="true"]:hover { color: var(--base-like-hover); }
+/* Hover only with a mouse: on a phone the tapped acorn would otherwise stay rose after unliking */
+@media (hover: hover) {
+  .like-btn:hover, .like-btn[aria-pressed="true"]:hover, .comment__like-btn:hover { color: var(--base-like-hover); }
+}
 
 /* ==========================================================================
    Comments — Instagram-style: name inline with the text, Reply under it, an acorn like on the right with
@@ -1125,7 +1128,7 @@ body::before {
 .comment__like-btn .icon--filled { display: none; }
 .comment__like-btn[aria-pressed="true"] .icon--outline { display: none; }
 .comment__like-btn[aria-pressed="true"] .icon--filled { display: block; }
-.comment__like-btn:hover { color: var(--base-like-hover); }
+/* .comment__like-btn hover: with the like button above, mouse only */
 .comment__like-btn:active { color: var(--base-like-pressed); }
 .comment__like-btn[aria-pressed="true"] { color: var(--base-like-active); }
 .comment__like-btn.is-pop .icon--filled { animation: like-pop 280ms var(--ease); }
@@ -1249,7 +1252,7 @@ body::before {
     outline: none;
   }
   .htrack::-webkit-scrollbar { display: none; }
-  .htrack__row { display: flex; align-items: flex-end; height: var(--mvh, 100vh); width: max-content; }
+  .htrack__row { display: flex; align-items: flex-end; height: 100%; width: max-content; }   /* exactly the track's height: nothing to scroll down to */
   .hpanel { position: relative; flex: none; width: 100vw; height: 100%; scroll-snap-align: start; }
 
   /* Hero: 32px sides, centred in the space between the header and the swipe hint */
@@ -1423,7 +1426,7 @@ body::before {
   .mviewer :is(img, video, .carousel__viewport) { border-radius: 0; }
   .comments-modal.is-m .comments__head { padding: 8px 8px 8px 24px; }
   /* Collapsed composer: just your picture and the field */
-  .comments-modal.is-m:not(.is-typing) :is(.comments__shuffle, .comments__name, .comments__actions, .comments__error, .comments__replying) { display: none; }
+  .comments-modal.is-m:not(.is-typing) :is(.comments__error, .comments__replying) { display: none; }
   .comments-modal.is-m:not(.is-typing) .comments__form { padding: 16px 24px 24px; align-items: center; }
   .comments-modal.is-m:not(.is-typing) .comments__input { height: 32px !important; overflow: hidden; }
   /* Typing: only the comment box, above the keyboard */
@@ -2231,7 +2234,7 @@ html.has-fs .carousel:has(.is-fs), html.has-fs .image-carousel:has(.is-fs) { z-i
     gap: 24px;
   }
   .hpanel--hero .hero .t-display { font-size: 32px; line-height: normal; }
-  .hpanel--hero .hero__cols { max-width: none; gap: 24px; }
+  .hpanel--hero .hero__cols { max-width: none; gap: 16px; }   /* Currently → Previously 16 (Figma 508:184458) */
   .hpanel--hero .hero__col { gap: 8px; }
   .hpanel--hero .hero__col p:not(.hero__overline) { font-size: 14px; line-height: normal; }
   .hswipe { bottom: 24px; }
@@ -2286,4 +2289,57 @@ html.has-fs .carousel:has(.is-fs), html.has-fs .image-carousel:has(.is-fs) { z-i
 }
 @media (max-width: 699px) {
   .htrack .social-card[data-fit-images] .carousel--portrait .carousel__track > img { object-fit: contain; background: var(--base-background-content-bg); }
+}
+
+/* ==========================================================================
+   Phone comment box (Figma 548:417845 default · 548:417915 typing · 564:3805 long text)
+   - Always: picture + shuffle | username over the comment | round green send button (no Cancel / Comment).
+   - Typing: the box sits on the keyboard over a 50% black overlay and grows with the text; past the height
+     above the keyboard the text scrolls.
+   ========================================================================== */
+.comments__send { display: none; }
+@media (max-width: 1099px) {
+  .comments-modal.is-m .comments__form,
+  .comments-modal.is-m:not(.is-typing) .comments__form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 16px 21px;
+  }
+  .comments-modal.is-m .comments__field { flex: 1 1 auto; gap: 4px; }
+  .comments-modal.is-m :is(.comments__shuffle, .comments__name) { display: revert; }
+  .comments-modal.is-m .comments__shuffle { display: grid; width: 24px; height: 24px; }
+  .comments-modal.is-m .comments__name { display: block; height: 31px; }
+  .comments-modal.is-m .comments__actions { display: none !important; }
+  .comments-modal.is-m:not(.is-typing) .comments__input { height: 30px !important; overflow: hidden; }
+  .comments-modal.is-m .comments__send {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--component-primary-background-default);
+    color: var(--component-primary-icon-default);
+    transition: background-color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+  .comments-modal.is-m .comments__send .icon { width: 19px; height: 19px; }
+  .comments-modal.is-m .comments__send:active { background: var(--component-primary-background-pressed); }
+  .comments-modal.is-m .comments__send:disabled { opacity: 0.6; cursor: default; }
+  /* Typing */
+  .m-overlay { display: none; }
+  .comments-modal.is-m.is-typing .comments { z-index: 7; } /* above the media while typing */
+  .comments-modal.is-m.is-typing .m-overlay { display: block; position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, 0.5); }
+  .comments-modal.is-m.is-typing .comments__form {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--kb, 0px);
+    z-index: 6;
+    max-height: var(--vvh, 100dvh);
+    padding: 16px 16px 21px;
+    background: var(--base-background-surface);
+    border-top: 1px solid var(--base-border-divider);
+  }
+  .comments-modal.is-m.is-typing .comments__input { overflow-y: auto; }
 }

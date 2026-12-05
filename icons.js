@@ -68,6 +68,11 @@ document.body.insertAdjacentHTML('afterbegin', `
   <symbol id="i-shrink" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path vector-effect="non-scaling-stroke" d="M19 7V13H25M13 25V19H7M19 13L26 6M13 19L6 26"/>
   </symbol>
+  <!-- Send (Figma Icon=PaperPlaneRight) -->
+  <symbol id="i-send" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path vector-effect="non-scaling-stroke" d="M18 16H10"/>
+    <path vector-effect="non-scaling-stroke" transform="translate(6 3.005)" d="M0.061 24.655C-0.009 24.847 -0.019 25.056 0.033 25.253C0.085 25.451 0.197 25.628 0.353 25.761C0.508 25.893 0.701 25.974 0.905 25.994C1.108 26.013 1.313 25.97 1.491 25.87L22.491 13.858C22.647 13.772 22.778 13.645 22.868 13.491C22.959 13.337 23.007 13.162 23.007 12.983C23.007 12.805 22.959 12.629 22.868 12.476C22.778 12.322 22.647 12.195 22.491 12.108L1.491 0.127C1.313 0.028 1.11 -0.015 0.907 0.005C0.705 0.024 0.513 0.105 0.357 0.236C0.202 0.368 0.09 0.543 0.037 0.74C-0.016 0.936 -0.007 1.144 0.061 1.336L4 12.995L0.061 24.655Z"/>
+  </symbol>
   <symbol id="i-shuffle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path vector-effect="non-scaling-stroke" d="M4 9H8C14 9 18 23 24 23H28M4 23H8C14 23 18 9 24 9H28M25 6L28 9L25 12M25 20L28 23L25 26"/>
   </symbol>
