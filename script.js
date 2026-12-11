@@ -321,6 +321,32 @@
     });
   }
 
+  // Phones: full-screen carousels (a case study's full screen, the home page's card viewer) change slide with a
+  // sideways swipe. Not while a picture is zoomed in or with two fingers (pinch zoom has those).
+  const NO_HOVER = matchMedia('(hover: none)');
+  let lastSwipeAt = -1e9;
+  {
+    let sw = null;
+    const SWIPE_AREA = '.is-fs, .mviewer .carousel__viewport';
+    document.addEventListener('pointerdown', (e) => {
+      const area = e.target.closest(SWIPE_AREA);
+      if (!area || e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('.vseek, .vplayer, .media-fs')) { sw = null; return; }
+      sw = { area, x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId };
+    });
+    document.addEventListener('pointerdown', (e) => { if (sw && e.pointerId !== sw.id) sw = null; }); // a second finger: pinch, not swipe
+    document.addEventListener('pointerup', (e) => {
+      if (!sw || e.pointerId !== sw.id) return;
+      const { area, x, y, t } = sw; sw = null;
+      const dx = e.clientX - x, dy = e.clientY - y;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5 || e.timeStamp - t > 800 || area._zoomed?.()) return;
+      const arrow = $(`.carousel__arrow--${dx < 0 ? 'next' : 'prev'}`, area);
+      if (!arrow || arrow.hidden || arrow.getAttribute('aria-disabled') === 'true') return;
+      lastSwipeAt = e.timeStamp;
+      arrow.click();
+    });
+    document.addEventListener('pointercancel', () => { sw = null; });
+  }
+
   // Full screen button (case study media): bottom right, lined up with the next arrow; shows on hover.
   // Desktop: the browser's element full screen. Phones and tablets: the media fills the screen inside the page
   // instead, so the phone's own back button stays on screen (and closes it) with no "swipe to exit" toast, and
@@ -406,14 +432,21 @@
     box.addEventListener('pointerup', end, true);
     box.addEventListener('pointercancel', end, true);
     box._resetPinch = () => { z = { s: 1, x: 0, y: 0 }; pts.clear(); g = null; };
+    box._zoomed = () => z.s > 1;
   };
   const fsBtn = '<button class="icon-btn icon-btn--white media-fs" type="button" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>';
-  $$('[data-cs-media][data-items]').forEach((el) => {
+  // Case study media, and social cards that have a video (phones and tablets only, on their video slides: CSS).
+  // A social card's button opens the same full-screen viewer as tapping the card.
+  [...$$('[data-cs-media][data-items]'), ...$$('.social-card[data-carousel-card]').filter((c) => $('video', c))].forEach((el) => {
     const box = $('.carousel__viewport, .media-still', el);
     if (!box) return;
     const canEl = box.requestFullscreen || box.webkitRequestFullscreen;
     if (!canEl && !$('video', box)) return;
     box.insertAdjacentHTML('beforeend', fsBtn);
+    if (el.matches('.social-card')) {
+      $('.media-fs', box).addEventListener('click', (e) => { e.stopPropagation(); openComments(el, e.currentTarget); });
+      return;
+    }
     pinch(box);
     document.addEventListener('carousel:change', (e) => { if (e.detail?.root?.contains(box) || box.contains(e.detail?.root)) { box._resetPinch?.(); resetZoom(box); } });
     $('.media-fs', box).addEventListener('click', (e) => {
@@ -618,8 +651,12 @@
   }, true);
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-video] .vplay, .vplayer [data-v="mute"]');
+    if (e.timeStamp - lastSwipeAt < 400) return; // the tap that ends a swipe doesn't play / pause
     const onVideo = !btn && ((e.target.tagName === 'VIDEO' && e.target.closest('.comments-modal [data-video]'))
-      || (!e.target.closest('.vseek, .vplayer') && e.target.closest('.cs-page [data-video]')));
+      || (!e.target.closest('.vseek, .vplayer') && e.target.closest('.cs-page [data-video]'))
+      || (NO_HOVER.matches && !e.target.closest('.vseek, .vplayer, button') && e.target.closest('.social-card [data-video].is-playing'))
+      || (!e.target.closest('.vseek, .vplayer, button') && fsEl()?.contains(e.target) && e.target.closest('[data-video]')));
+    if (onVideo) e.videoTap = true;
     if (!btn && !onVideo) return;
     const v = (btn ? btn.closest('[data-video]') : onVideo).querySelector('video');
     if (!btn || btn.dataset.v === 'play') {
@@ -1510,6 +1547,8 @@
   }
   const INTERACTIVE = 'a, button, input, textarea, select, label, [role="slider"], .vplayer, .vseek, .dots, .carousel__arrow';
   document.addEventListener('click', (e) => {
+    if (e.videoTap) return; // a tap that paused a playing video
+    if (fsEl()?.contains(e.target)) return; // taps inside a full-screen card are for the media, not the comments
     if (e.target.closest('.comments-modal')) return;
     // a click in the margin a shrunk card pulled away from still belongs to that card
     let card = e.target.closest('.card');

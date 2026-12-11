@@ -2343,3 +2343,49 @@ html.has-fs .carousel:has(.is-fs), html.has-fs .image-carousel:has(.is-fs) { z-i
   }
   .comments-modal.is-m.is-typing .comments__input { overflow-y: auto; }
 }
+
+/* ==========================================================================
+   2026-12-09
+   - Phones: the headline's line height is 32px (Figma Mobile/Header/Display 32/32).
+   - Touch screens: once a video plays, its play / pause button and the carousel arrows fade out almost at once;
+     tapping the video pauses it and brings them back.
+   - Phone full-screen carousels swipe sideways (script.js), so the browser leaves horizontal drags to the page.
+   ========================================================================== */
+@media (max-width: 699px) {
+  .hpanel--hero .hero .t-display { line-height: 32px; }
+}
+@media (hover: none) {
+  .carousel__slide .vplay { transition: opacity 150ms var(--ease); }
+  .carousel__slide.is-playing .vplay { opacity: 0; pointer-events: none; }
+  .carousel__arrow { transition: opacity 150ms var(--ease), background-color var(--dur) var(--ease); }
+  [data-carousel]:has(.carousel__slide.is-playing) .carousel__arrow { opacity: 0; pointer-events: none; }
+  .mviewer .carousel__viewport { touch-action: pan-y; }
+}
+
+/* ==========================================================================
+   2026-12-09 (2)
+   - Every full screen button hides while its video plays and comes back when it's paused.
+   - Social cards, phones and tablets: the full screen button shows on a video slide that hasn't played yet or
+     is paused (not on photos). It opens the card viewer, which has its own close button. Desktop has none.
+   - Desktop: the audio button shows only while the pointer is over the media.
+   - Phone hero: the swipe hint 12px off the bottom, 32px under the text (56px on screens 800px or taller).
+   ========================================================================== */
+:is(.carousel__viewport, .media-still):has(.carousel__slide.is-playing:not([inert])) .media-fs,
+:is(.carousel__viewport, .media-still):has(.carousel__slide.is-playing:not([inert])):hover .media-fs { opacity: 0; pointer-events: none; }
+.media-fs { transition: opacity 150ms var(--ease), background-color var(--dur) var(--ease); }
+.social-card .media-fs { display: none; }
+@media (max-width: 1099px) {
+  .social-card .carousel__viewport:has(.carousel__track > .carousel__slide[data-video]:not([inert]):not(.is-playing)) .media-fs { display: grid; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .carousel__viewport:not(:hover):not(:has(:focus-visible)) .carousel__slide .vplayer { opacity: 0; pointer-events: none; }
+  .mviewer .carousel__viewport .carousel__slide .vplayer.vplayer.vplayer { opacity: 1; pointer-events: auto; }   /* the phone viewer keeps it */
+}
+.mviewer .media-fs { display: none !important; }
+@media (max-width: 699px) {
+  .hpanel--hero .hero { padding-bottom: 76px; }   /* 12 + hint 32 + gap 32 */
+  .hswipe { bottom: 12px; }
+}
+@media (max-width: 699px) and (min-height: 800px) {
+  .hpanel--hero .hero { padding-bottom: 100px; }  /* 12 + hint 32 + gap 56 */
+}
